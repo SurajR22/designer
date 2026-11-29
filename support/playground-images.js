@@ -3,13 +3,5 @@
 // Optional: thumbnail: "alternate-preview.webp", position: "50% 30%".
 const playgroundImages = [
   { file: "pawscout.png", title: "PawScout: Pet Monitoring Mobile App Concept", alt: "Dog monitoring mobile application on a phone", position: "50% 51%" },
-  { file: "pawscout.png", title: "PawScout: Pet Monitoring Mobile App Concept", alt: "Dog monitoring mobile application on a phone", position: "50% 51%" },
-  { file: "pawscout.png", title: "PawScout: Pet Monitoring Mobile App Concept", alt: "Dog monitoring mobile application on a phone", position: "50% 51%" },
-  { file: "pawscout.png", title: "PawScout: Pet Monitoring Mobile App Concept", alt: "Dog monitoring mobile application on a phone", position: "50% 51%" },
-  { file: "pawscout.png", title: "PawScout: Pet Monitoring Mobile App Concept", alt: "Dog monitoring mobile application on a phone", position: "50% 51%" },
-  { file: "pawscout.png", title: "PawScout: Pet Monitoring Mobile App Concept", alt: "Dog monitoring mobile application on a phone", position: "50% 51%" },
-  { file: "pawscout.png", title: "PawScout: Pet Monitoring Mobile App Concept", alt: "Dog monitoring mobile application on a phone", position: "50% 51%" },
-  { file: "pawscout.png", title: "PawScout: Pet Monitoring Mobile App Concept", alt: "Dog monitoring mobile application on a phone", position: "50% 51%" },
-  { file: "pawscout.png", title: "PawScout: Pet Monitoring Mobile App Concept", alt: "Dog monitoring mobile application on a phone", position: "50% 51%" },
-  { file: "pawscout.png", title: "PawScout: Pet Monitoring Mobile App Concept", alt: "Dog monitoring mobile application on a phone", position: "50% 51%" }
+  { file: "cms-dashboard.png", title: "CMS software admin dashboard", alt: "Dog monitoring mobile application on a phone", position: "50% 51%" }
 ];
