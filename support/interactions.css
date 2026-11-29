@@ -1,0 +1,500 @@
+/* The hero layer positions the paper; entrance animation and pointer movement stay independent. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-entrance .hero-copy > * {
+    animation: hero-rise 0.62s cubic-bezier(0.22, 0.78, 0.25, 1) var(--delay, 0ms) backwards;
+  }
+  .hero-entrance h1 {
+    --delay: 70ms;
+    animation-name: name-rise;
+  }
+  .hero-entrance .hero-meta {
+    --delay: 145ms;
+  }
+  .hero-entrance .hero-tools {
+    --delay: 205ms;
+  }
+  .hero-entrance .hero-intro {
+    --delay: 275ms;
+  }
+  .hero-entrance .hero-actions {
+    --delay: 330ms;
+  }
+  .hero-entrance .squiggle {
+    animation: draw-underline 0.55s ease 0.15s backwards;
+  }
+  .hero-entrance .photo-stage.ready .polaroid {
+    animation: print-in 0.68s cubic-bezier(0.22, 0.78, 0.25, 1) 0.21s backwards;
+  }
+  .hero-entrance .photo-stage.ready .polaroid:nth-child(2) {
+    animation-delay: 0.3s;
+  }
+  .hero-entrance .photo-stage.ready .polaroid:nth-child(3) {
+    animation-delay: 0.39s;
+  }
+  .hero-entrance .photo-stage.ready .awaiting-image {
+    animation-play-state: paused;
+  }
+  .can-reveal {
+    transition:
+      opacity 0.65s ease,
+      transform 0.76s cubic-bezier(0.2, 0.75, 0.25, 1);
+  }
+  .await-reveal {
+    opacity: 0;
+    transform: translateY(1.55rem);
+  }
+  .await-reveal:focus-within {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.85rem);
+  }
+}
+@keyframes name-rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.18em);
+    clip-path: inset(0 0 90%);
+  }
+  to {
+    clip-path: inset(-0.2em 0 -0.2em);
+  }
+}
+@keyframes draw-underline {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+}
+@keyframes print-in {
+  from {
+    opacity: 0;
+    transform: var(--photo-pose) translateY(0.75rem) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: var(--photo-pose);
+  }
+}
+/* Interactive board */
+.playground {
+  position: relative;
+  isolation: isolate;
+  padding: clamp(2.8rem, 4.1vw, 4rem) 0 clamp(2.5rem, 3.5vw, 3.4rem);
+  color: white;
+  background: radial-gradient(ellipse at 20% 5%, #4656a1, transparent 65%), #303e7e;
+}
+.playground::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url('../images/details/playground-paper.jpg') repeat center/180px;
+  mix-blend-mode: soft-light;
+  opacity: 0.45;
+  pointer-events: none;
+}
+.playground-heading {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-bottom: clamp(2rem, 3vw, 2.8rem);
+}
+.playground-heading h2 {
+  font: italic 400 clamp(2.65rem, 3.8vw, 3.6rem) / 1.07 var(--serif);
+  color: white;
+  letter-spacing: -0.015em;
+  opacity: .2;
+}
+.playground-heading p {
+  max-width: 26rem;
+  line-height: 1.6;
+  text-align: right;
+  color: #f2f2ff;
+  font-size: 1.1rem;
+  opacity: .2;
+}
+.playground-board {
+  width: 100%;
+  background: #161615;
+  border-block: 1px solid #41403e;
+}
+.playground-toolbar {
+  display: flex;
+  gap: 1.2rem;
+  align-items: center;
+  padding: 0.75rem clamp(1rem, 3.5vw, 3.1rem);
+  min-height: 4rem;
+  background: #191817;
+  border-bottom: 1px solid #373735;
+}
+.playground-dots,
+.playground-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex: none;
+}
+.playground-dots i {
+  width: 0.68rem;
+  height: 0.68rem;
+  border-radius: 50%;
+  background: #fa6a61;
+}
+.playground-dots i:nth-child(2) {
+  background: #f2c452;
+}
+.playground-dots i:nth-child(3) {
+  background: #74c55c;
+}
+.playground-instructions {
+  font: 400 0.83rem/1.5 var(--mono);
+  color: #eeeae1;
+}
+.touch-instruction {
+  display: none;
+}
+.playground-actions {
+  margin-left: auto;
+  gap: 0.7rem;
+}
+.playground-actions button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  border-radius: 3rem;
+  border: 1px solid #85837e;
+  color: #fff;
+  padding: 0.5rem 1.15rem;
+  min-height: 2.5rem;
+}
+.playground-actions svg {
+  width: 1rem;
+  height: 1rem;
+  flex: none;
+}
+.playground-actions button[aria-pressed='true'] {
+  color: var(--title);
+  background: white;
+  border-color: white;
+}
+.playground-floor {
+  position: relative;
+  overflow: clip;
+  isolation: isolate;
+  height: var(--board-height, clamp(20rem, 38vw, 33rem));
+  background:
+    radial-gradient(circle, #faf8ee15 0.7px, transparent 0.95px) 0 0/22px 22px,
+    #151514;
+}
+.playground-print {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  width: var(--print-width);
+  height: var(--print-height);
+  padding: clamp(2px, 0.31vw, 5px);
+  border-radius: 0;
+  background: white;
+  box-shadow: 0 0.3rem 0.8rem #0005;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+  -webkit-touch-callout: none;
+  cursor: grab;
+  transform-origin: center;
+}
+.playground-print img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+.playground-print.is-held {
+  box-shadow: 0 0.7rem 1.35rem #0008;
+  cursor: grabbing;
+}
+.playground-floor.arranging .playground-print {
+  transition: transform 0.42s cubic-bezier(0.2, 0.75, 0.25, 1);
+}
+.playground :focus-visible,
+#lightbox :focus-visible {
+  outline-color: #b5c1ff;
+}
+/* One fullscreen viewer for both collections. The original aspect ratio stays intact. */
+html.viewer-open {
+  overflow: hidden;
+}
+#lightbox {
+  position: fixed;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  color: #fff;
+  background: #111211;
+  overflow: hidden;
+}
+#lightbox::backdrop {
+  background: #111211;
+}
+.lightbox-shell {
+  height: 100%;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: 0.8rem;
+  padding: max(1rem, env(safe-area-inset-top)) clamp(0.8rem, 3vw, 3rem) max(1rem, env(safe-area-inset-bottom));
+}
+.lightbox-bar,
+.lightbox-caption {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
+}
+.lightbox-kind,
+.lightbox-count {
+  font: 400 0.86rem/1.5 var(--mono);
+  color: #dfdfde;
+}
+.viewer-control {
+  flex: none;
+  border: 1px solid #ffffff60;
+  border-radius: 50%;
+  width: 3rem;
+  height: 3rem;
+  color: white;
+  background: #181918;
+  font-size: 1.4rem;
+  line-height: 1;
+}
+.viewer-control:hover {
+  background: var(--blue);
+}
+.lightbox-close {
+  font-size: 1.9rem;
+}
+.lightbox-stage {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(0.65rem, 2vw, 2rem);
+  min-height: 0;
+  min-width: 0;
+}
+.lightbox-stage img {
+  grid-column: 2;
+  grid-row: 1;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: contain;
+  touch-action: pan-y pinch-zoom;
+}
+.viewer-prev {
+  grid-column: 1;
+  grid-row: 1;
+}
+.viewer-next {
+  grid-column: 3;
+  grid-row: 1;
+}
+.lightbox-caption {
+  border-top: 1px solid #ffffff35;
+  padding-top: 0.9rem;
+}
+.lightbox-caption h2 {
+  font-family: Urbanist, Arial, sans-serif;
+  font-size: clamp(1.12rem, 2vw, 1.55rem);
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: white;
+  overflow-wrap: anywhere;
+}
+.lightbox-count {
+  white-space: nowrap;
+}
+/* Cursor artwork and label. Only real mouse input replaces the system pointer. */
+.portfolio-cursor {
+  display: none;
+}
+@media (any-hover: hover) and (any-pointer: fine) and (forced-colors: none) {
+  html.custom-cursor,
+  html.custom-cursor *,
+  html.custom-cursor dialog::backdrop {
+    cursor: none !important;
+  }
+  .custom-cursor .portfolio-cursor {
+    position: fixed;
+    display: block;
+    left: 0;
+    top: 0;
+    width: 0;
+    height: 0;
+    z-index: 2147483647;
+    pointer-events: none;
+    user-select: none;
+  }
+  .cursor-mark {
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    width: 30px;
+    height: 30px;
+    filter: drop-shadow(0 1px 2px #0004);
+  }
+  .cursor-label {
+    position: absolute;
+    left: -2px;
+    top: 25px;
+    min-width: 5.9rem;
+    width: max-content;
+    max-width: 95vw;
+    display: block;
+    padding: 0.6rem 1.05rem;
+    text-align: center;
+    color: white;
+    background: var(--outline-blue);
+    border-radius: 99px;
+    font:
+      450 1.1rem/1.25 Urbanist,
+      Arial,
+      sans-serif;
+  }
+  .label-left .cursor-label {
+    left: auto;
+    right: 0;
+  }
+  .label-above .cursor-label {
+    top: auto;
+    bottom: 8px;
+  }
+}
+@media (pointer: coarse) {
+  .touch-instruction {
+    display: inline;
+  }
+  .mouse-instruction {
+    display: none;
+  }
+}
+@media (max-width: 720px) {
+  .playground-heading {
+    display: block;
+  }
+  .playground-heading p {
+    margin-top: 0.8rem;
+    text-align: left;
+    max-width: 30rem;
+    font-size: 1rem;
+  }
+  .playground-toolbar {
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+  .playground-instructions {
+    order: 3;
+    flex-basis: 100%;
+  }
+  .playground-actions button {
+    min-height: 2.65rem;
+  }
+}
+@media (max-width: 540px) {
+  .lightbox-stage {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: minmax(0, 1fr) auto;
+    gap: 0.8rem;
+  }
+  .lightbox-stage img {
+    grid-column: 1/-1;
+  }
+  .viewer-prev {
+    grid-column: 1;
+    grid-row: 2;
+    justify-self: end;
+  }
+  .viewer-next {
+    grid-column: 2;
+    grid-row: 2;
+    justify-self: start;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .marquee-window {
+    overflow-x: auto;
+  }
+  .marquee-copy {
+    display: none;
+  }
+  .project-art img {
+    transform: none;
+  }
+  .timeline-ready .step-card,
+  .timeline-ready .process-question,
+  .await-reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media print {
+  .header,
+  .portfolio-cursor,
+  #lightbox,
+  .playground-actions,
+  .marquee-copy {
+    display: none !important;
+  }
+  .await-reveal,
+  .timeline-ready .step-card,
+  .timeline-ready .process-question {
+    opacity: 1 !important;
+    transform: none;
+  }
+  .marquee-track {
+    animation: none !important;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+.cursor-mark {
+  width: 20px;
+  height: 20px;
+}
+
+.cursor-label {
+  font-size: 14px;
+  padding: 4px 20px;
+  min-width: 0; /* Lets short labels like “you.” fit the text */
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-entrance .squiggle {
+    animation: draw-wave 1.1s ease-in-out 150ms 1 both;
+  }
+}
+
+@keyframes draw-wave {
+  from { clip-path: inset(0 100% 0 0); }
+  to   { clip-path: inset(0 0 0 0); }
+}
