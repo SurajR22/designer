@@ -94,7 +94,7 @@ function fillProjects() {
       linkTo(link, project.url);
       link.setAttribute('aria-label', 'View project: ' + project.title);
       card.classList.add('linked');
-      card.dataset.cursor = 'Click to open';
+      link.dataset.cursor = 'Click to open';
     } else link.remove();
     byId('projects').append(card);
   });
