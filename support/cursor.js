@@ -30,7 +30,7 @@ function setupCursor() {
     const host = dialog.open ? dialog : document.body;
     if (cursor.parentNode !== host) host.append(cursor);
     const target = document.elementFromPoint(x, y) ?? captured;
-    let text = 'you.';
+    let text = target?.closest('.project-link[href]') ? 'View project' : 'you.';
 
     if (target?.closest('.hero .polaroid')) {
     text = 'Drag and toss';

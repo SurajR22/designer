@@ -1,0 +1,64 @@
+SURAJ RAMESH  /  PORTFOLIO
+
+OPEN THE PAGE
+Extract the complete ZIP. Open the Portfolio folder and double-click index.html.
+You can work offline. The fonts, physics engine, images and résumé are included.
+After an edit, save the file and refresh the browser. To publish on a static host,
+upload the contents of the Portfolio folder, keeping the subfolders together.
+
+EDIT YOUR CONTENT
+Open support/portfolio-settings.js in any plain-text editor.
+
+  heroPhotos       Image file, caption, alternative text and initial tilt for each print.
+  navigation       Top navigation labels and destinations. Resume uses resumeUrl.
+  skills           Add, remove or reorder quoted skill names inside the brackets.
+  projects         Copy a whole project object and edit its title, subtitle, description,
+                   tags, image and url. Optional position sets the crop, e.g. "50% 30%".
+                   The entire linked card and its View project button open that URL.
+  experience       Copy a role and edit company, logo, title, dates, location and
+                   description. Use a list of statements or one paragraph.
+  certificates     Add a title and image path. An optional thumbnail path lets you
+                   use a different preview. The same image serves both views by default.
+  process          Edit stage names, questions, descriptions and lists of methods.
+                   The line and stage numbers follow the array order automatically.
+  icons            Change a tool's file or name. Use its id in heroTools or workflow.
+  footer           Edit the email, phone, year and social links. The footer's LinkedIn,
+                   Resume, Dribbble, Behance, Figma and GitHub URLs are example sites.
+                   The hero and navigation Resume links open resume/surajresume.pdf.
+
+Put new images into the matching subfolder within images/. In portfolio-settings.js,
+paths start at index.html, e.g. "images/projects/my-project.webp". For an easy
+replacement, keep the same filename, extension and capitalization as the original.
+Each object in an array is separated by a comma. Use straight quotation marks.
+
+ADD A PLAYGROUND IMAGE
+1. Put your original in images/playground/.
+2. Open support/playground-images.js. Copy a line and change the filename and title.
+   Example entry
+   { file: "dashboard.png", title: "Dashboard exploration", alt: "Analytics dashboard" },
+3. Save and refresh. To choose the part shown on the landscape paper, optionally add
+   position: "50% 25%". Or add thumbnail: "dashboard-preview.webp" to use another file
+   from the same folder. The fullscreen viewer always uses the complete file original.
+   Adding items changes the paper size, board height and Tidy layout automatically.
+
+INTERACTIONS
+Move a hero photo by dragging, or focus it and use the arrow keys. Home restores it.
+Click a certificate to open it. In the Playground, drag and release to throw a design,
+or double-click / double-tap to open it. Focused gallery items open with Enter or Space.
+Use the viewer's arrows, the keyboard arrow keys or a horizontal swipe to browse.
+Escape or the × button closes the viewer. Tidy arranges every image in order.
+Reduced-motion preferences display the content with stationary marquees and an arranged
+Playground. Certificate thumbnails remain scrollable and keyboard-accessible.
+
+VISUALS AND FILES
+  index.html                    Section headings, introduction and page structure
+  support/design.css            Colors, typography, section layouts and breakpoints
+  support/interactions.css      Motion, Playground, fullscreen viewer and custom cursor
+  support/portfolio.js          Content rendering and footer copy actions
+  support/hero.js               Hero photo movement
+  support/motion.js             Header, scroll easing, reveals, parallax and process line
+  support/gallery.js            Shared marquees and image viewer
+  support/playground.js         Responsive paper sizing, collisions, dragging and Tidy
+  support/cursor.js             Cursor labels and pointer interaction
+  support/fonts/                Local font files and licenses
+  support/vendor/               Bundled Matter.js 0.20.0 physics engine and MIT license

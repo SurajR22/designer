@@ -44,21 +44,21 @@ const portfolio = {
       title: "Holi Dash", subtitle: "Colour meets play",
       description: "A colour-catching game concept for Freshpick’s Holi campaign. I shaped the flow, playful visuals and reward moments to make a grocery run feel like part of the celebration.",
       tags: ["UI/UX Design", "Game Art", "Gamification"], role: "UI/UX Designer",
-      image: "images/projects/holi-dash.jpg", alt: "Skid artwork with a red car on a green background",
+      images: ["images/projects/holi-dash.gif","images/projects/image2.jpg"], alt: "Skid artwork with a red car on a green background",
       url: "https://www.behance.net/"
     },
     {
       title: "Mango Rush", subtitle: "Summer rewards",
       description: "A summer harvest game concept for Freshpick. I paired a simple fruit-catching loop with bright illustrations and timely rewards, bringing a little seasonal delight to everyday grocery shopping.",
       tags: ["Game Art", "UI/UX Design", "Interaction"], role: "UI/UX Designer",
-      image: "images/projects/mango-rush.jpg", alt: "Freshpick Summer Harvest Game artwork and mobile game screen",
+      images: ["images/projects/mango-rush.jpg"], alt: "Freshpick Summer Harvest Game artwork and mobile game screen",
       url: "https://dribbble.com/"
     },
     {
       title: "Diya Quest", subtitle: "Light up Diwali",
       description: "A festive puzzle game concept for Freshpick’s Diwali season. I designed the journey, glowing visuals and reward reveals to turn a familiar shopping moment into a joyful daily ritual.",
       tags: ["Game Art", "UI/UX Design", "Interaction"], role: "UI/UX Designer",
-      image: "images/projects/diya-quest.jpg", alt: "Freshpick Diya Quest artwork and mobile interface",
+      images: ["images/projects/diya-quest.jpg","images/projects/image3.jpg","images/projects/image4.jpg"], alt: "Freshpick Diya Quest artwork and mobile interface",
       url: "https://www.linkedin.com/"
     }
   ],

@@ -522,3 +522,98 @@ html.viewer-open {
     animation: name-blink 1s step-end infinite;
   }
 }
+.project-art img { transform: none; }
+
+.project-reel {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  --period: 2s;
+}
+
+.project-reel > img {
+  position: static;
+  flex: 0 0 100%;
+  min-width: 0;
+}
+
+@keyframes project-pages {
+  from { translate: 0 0; }
+  to   { translate: calc(-100% * var(--count)) 0; }
+}
+
+@keyframes project-slide {
+  0%, 80% { transform: translateX(0); }
+  100%    { transform: translateX(-100%); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .project-reel {
+    animation:
+      project-pages calc(var(--period) * var(--count)) steps(var(--count), end) infinite,
+      project-slide var(--period) ease-in-out infinite;
+  }
+
+  .project-card:is(:hover, :focus-within) .project-reel {
+    animation-play-state: paused;
+  }
+}
+/* Make the existing View project link cover the whole card. */
+.project-card .project-link[href]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+}
+
+.project-art { overflow: hidden; }
+
+.project-zoom,
+.project-zoom > .project-reel {
+  position: absolute;
+  inset: 0;
+}
+
+.project-zoom {
+  overflow: hidden;
+  transform-origin: center;
+}
+
+.project-zoom img { transform: none; }
+.project-zoom > .project-reel { display: flex; }
+
+.project-zoom > .project-reel > img {
+  position: static;
+  flex: 0 0 100%;
+  min-width: 0;
+}
+
+@keyframes project-hold {
+  from, to { transform: translateX(0); }
+}
+
+@keyframes project-advance {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-100%); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .project-zoom > .project-reel {
+    animation: project-hold calc(var(--period, 4s) * .8) linear both;
+  }
+
+  .project-card:is(:hover, :focus-within) .project-reel {
+    animation-play-state: paused;
+  }
+
+  /* A slide already moving finishes, even while hovering. */
+  .project-card .project-zoom .project-reel.is-sliding {
+    animation: project-advance calc(var(--period, 4s) * .2) ease-in-out both running;
+  }
+
+  .project-zoom { transition: transform .35s ease-out; }
+
+  .project-card:is(:hover, :focus-within) .project-zoom {
+    transform: scale(1.06);
+  }
+}

@@ -84,10 +84,37 @@ function fillProjects() {
     card.querySelector('.number').textContent = '/' + String(index + 1).padStart(2, '0');
     card.querySelector('h3').textContent = [project.title, project.subtitle].filter(Boolean).join(' · ');
     card.querySelector('.project-description').textContent = project.description;
-    const frame = card.querySelector('.project-art img');
-    frame.src = project.image;
-    frame.alt = project.alt || project.title;
-    if (project.position) frame.style.objectPosition = project.position;
+    const art = card.querySelector('.project-art');
+const imageTemplate = art.querySelector('img');
+const paths = (project.images ?? [project.image]).filter(Boolean);
+const zoom = element('div', 'project-zoom');
+const multiple = paths.length > 1;
+const track = multiple ? element('div', 'project-reel') : zoom;
+
+paths.forEach((src, index) => {
+  const img = imageTemplate.cloneNode(false);
+  img.src = src;
+  img.alt = index === 0 ? (project.alt || project.title) : '';
+  if (project.position) img.style.objectPosition = project.position;
+  track.append(img);
+});
+
+if (multiple) {
+  zoom.append(track);
+
+  track.addEventListener('animationend', (event) => {
+    if (event.animationName === 'project-hold') {
+      track.classList.add('is-sliding');
+    } else if (event.animationName === 'project-advance') {
+      track.append(track.firstElementChild);
+      track.classList.remove('is-sliding');
+    }
+  });
+
+  reducedMotion.addEventListener('change', () => track.classList.remove('is-sliding'));
+}
+
+art.replaceChildren(zoom);
     for (const tag of project.tags || []) card.querySelector('.tags').append(element('li', '', tag));
     const link = card.querySelector('.project-link');
     if (project.url) {
