@@ -521,24 +521,4 @@ html.viewer-open {
     vertical-align: -.03em;
     animation: name-blink 1s step-end infinite;
   }
-
-  #projects.is-deck { isolation: isolate; }
-  #projects.is-deck::after { content: ""; display: block; height: 16vh; }
-
-  #projects.is-deck > .project-card {
-    position: sticky;
-    top: var(--deck-top);
-    background: white;
-    opacity: 1;
-    transform-origin: center top;
-    transform: scale(var(--deck-scale, 1));
-    transition: none;
-  }
-
-  /* Let keyboard users reach each project as they tab through. */
-  #projects.is-deck:has(:focus-visible) > .project-card {
-    position: relative;
-    top: auto;
-    transform: none;
-  }
 }
