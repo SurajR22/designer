@@ -554,7 +554,7 @@ html.viewer-open {
       project-slide var(--period) ease-in-out infinite;
   }
 
-  .project-card:is(:hover, :focus-within) .project-reel {
+  .project-card:focus-within .project-reel {
     animation-play-state: paused;
   }
 }
@@ -602,7 +602,7 @@ html.viewer-open {
     animation: project-hold calc(var(--period, 4s) * .8) linear both;
   }
 
-  .project-card:is(:hover, :focus-within) .project-reel {
+  .project-card:focus-within .project-reel {
     animation-play-state: paused;
   }
 
