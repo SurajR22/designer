@@ -498,3 +498,47 @@ html.viewer-open {
   from { clip-path: inset(0 100% 0 0); }
   to   { clip-path: inset(0 0 0 0); }
 }
+/* Reserve space for the full name while typing. */
+#hero-name[data-rest]::after {
+  content: attr(data-rest);
+  visibility: hidden;
+}
+
+@keyframes name-blink {
+  50% { opacity: 0; }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .hero-entrance #hero-name { animation: none; }
+  .hero-entrance #hero-name:not([data-rest]) { visibility: hidden; }
+
+  .name-ink::after {
+    content: "";
+    display: inline-block;
+    height: .8em;
+    margin-left: .035em;
+    border-left: .01em solid #000;
+    vertical-align: -.03em;
+    animation: name-blink 1s step-end infinite;
+  }
+
+  #projects.is-deck { isolation: isolate; }
+  #projects.is-deck::after { content: ""; display: block; height: 16vh; }
+
+  #projects.is-deck > .project-card {
+    position: sticky;
+    top: var(--deck-top);
+    background: white;
+    opacity: 1;
+    transform-origin: center top;
+    transform: scale(var(--deck-scale, 1));
+    transition: none;
+  }
+
+  /* Let keyboard users reach each project as they tab through. */
+  #projects.is-deck:has(:focus-visible) > .project-card {
+    position: relative;
+    top: auto;
+    transform: none;
+  }
+}

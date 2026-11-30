@@ -223,3 +223,76 @@ fillProjects();
 fillExperience();
 fillProcess();
 fillFooter();
+(() => {
+  // Type the name from portfolio-settings.js.
+  const heading = byId('hero-name');
+  const name = portfolio.name;
+  const ink = element('span', 'name-ink');
+  ink.setAttribute('aria-hidden', 'true');
+  heading.setAttribute('aria-label', name);
+  heading.replaceChildren(ink);
+
+  let n = document.documentElement.classList.contains('hero-entrance') ? 0 : name.length;
+  function type() {
+    if (reducedMotion.matches) n = name.length;
+    ink.textContent = name.slice(0, n);
+    heading.dataset.rest = name.slice(n);
+    if (n < name.length) {
+      n++;
+      setTimeout(type, 90); // Milliseconds per letter
+    }
+  }
+  type();
+
+  // Stack the existing project cards as the visitor scrolls.
+  const list = byId('projects');
+  const cards = [...list.children];
+  if (cards.length < 2) return;
+
+  let base, spans, shrink, last, frame = 0;
+
+  function draw() {
+    frame = 0;
+    let y = base - list.getBoundingClientRect().top;
+    let level = 0;
+    for (const span of spans) {
+      level += clamp(y / span, 0, 1);
+      y -= span;
+    }
+    if (level === last) return;
+    last = level;
+
+    cards.forEach((card, i) => {
+      card.style.setProperty('--deck-scale', 1 - shrink * clamp(level - i, 0, 3));
+    });
+  }
+
+  function queue() {
+    if (!frame && list.classList.contains('is-deck')) frame = requestAnimationFrame(draw);
+  }
+
+  function layout() {
+    const phone = window.innerWidth <= 780;
+    const gap = Math.min(phone ? 6 : 12, 48 / (cards.length - 1));
+    base = byId('site-header').offsetHeight + 8;
+    shrink = phone ? 0.018 : 0.028;
+
+    const heights = cards.map(card => card.offsetHeight);
+    const viewportHeight = document.documentElement.clientHeight;
+    heights.forEach((height, index) => {
+    base = Math.min(base, viewportHeight - height - index * gap - 8);
+    });
+    list.classList.toggle('is-deck', !reducedMotion.matches);
+    spans = heights.slice(0, -1).map(h => Math.max(1, h - gap));
+    cards.forEach((card, i) => card.style.setProperty('--deck-top', (base + i * gap) + 'px'));
+    last = -1;
+    queue();
+  }
+
+  const observer = new ResizeObserver(layout);
+  cards.forEach(card => observer.observe(card));
+  window.addEventListener('resize', layout);
+  window.addEventListener('scroll', queue, { passive: true });
+  reducedMotion.addEventListener('change', layout);
+  layout();
+})();
