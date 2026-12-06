@@ -207,21 +207,21 @@ window.PORTFOLIO = {
     stages: [
       {
         title: 'Discovery & Architecture',
-        image: 'assets/images/process/discovery-architecture.png',
+        image: 'assets/images/process/discovery-architecture.webp',
         alt: 'Translucent research and user journey shapes in lavender',
         description:
           'Before exploring visual solutions, I immerse myself in the problem space to align business objectives with user needs. Interviews, task flows and journey maps give the product a clear structure.',
       },
       {
         title: 'Iterative Design',
-        image: 'assets/images/process/iterative-design.png',
+        image: 'assets/images/process/iterative-design.webp',
         alt: 'Layered glass interface panels in blue',
         description:
           'With the structure in place, I explore layouts that turn complex enterprise workflows into clear, accessible interfaces. Wireframes and prototypes help me test the hierarchy and refine the details.',
       },
       {
         title: 'Validation & Handoff',
-        image: 'assets/images/process/validation-handoff.png',
+        image: 'assets/images/process/validation-handoff.webp',
         alt: 'Glass prototype and handoff components in blush pink',
         description:
           'I build interactive prototypes to evaluate usability and accessibility, then document the states, components and edge cases engineers need to bring the experience to life.',
@@ -320,8 +320,22 @@ window.PORTFOLIO = {
         images: ['assets/images/screens/pawscout-home.webp'],
         switchSeconds: 4,
       },
+      {
+        title: 'PawScout · Milo’s home',
+        alt: 'PawScout mobile dashboard for Milo',
+        video: '',
+        images: ['assets/images/screens/pawscout-home.webp'],
+        switchSeconds: 4,
+      },
     ],
     web: [
+      {
+        title: 'StitchBetter · LMS interface study',
+        alt: 'StitchBetter learning dashboard and course screens',
+        video: '',
+        images: ['assets/images/screens/stitchbetter-lms.webp'],
+        switchSeconds: 5,
+      },
       {
         title: 'StitchBetter · LMS interface study',
         alt: 'StitchBetter learning dashboard and course screens',

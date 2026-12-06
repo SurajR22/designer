@@ -2163,3 +2163,48 @@ button[hidden],
   background-color: #fff;
   border-color: #171b21;
 }
+.hero-actions .pill.soft:is(:hover, :focus-visible),
+.cert-cta-row .pill.dark:is(:hover, :focus-visible) {
+  --cta-icon-filter: brightness(0);
+  background-color: transparent;
+  border-color: #171b21;
+  color: #13161a;
+}
+.nav-resume.pill:not(:hover, :focus-visible) {
+  background-color: transparent;
+  border-color: #171b21;
+}
+.footer-links .contact-link .icon-external {
+  width: 2.5rem;
+}
+@media (min-width: 1200px) {
+  .screen-grid:has(> .showcase:nth-child(5)) {
+    --screen-gap: 1.25rem;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    justify-items: center;
+    gap: var(--screen-gap);
+    container-type: inline-size;
+  }
+
+  .web-grid:has(> .showcase:nth-child(5)) > .web-device {
+    width: 100%;
+  }
+
+  .mobile-grid:has(> .showcase:nth-child(5)) > .mobile-device {
+    width: auto;
+    max-width: 100%;
+    height: min(35rem, calc((100cqw - 4 * var(--screen-gap)) / 3));
+  }
+}
+@media (max-width: 760px) {
+  .project-subtitle {
+    font-family: Urbanist, Arial, sans-serif;
+    font-style: normal;
+  }
+
+  .project-art {
+    order: -1;
+    margin: 0.65rem 0.65rem 0;
+  }
+}
