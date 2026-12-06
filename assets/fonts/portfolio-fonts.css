@@ -1,0 +1,53 @@
+/* Fonts shared by the landing and certifications pages. */
+@font-face {
+  font-family: 'Urbanist';
+  src: url('./urbanist.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Libre Baskerville';
+  src: url('./libre-baskerville-italic.woff2') format('woff2');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Roboto Mono';
+  src: url('./roboto-mono-regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Use the visitor's installed Corsiva first. The bundled fallback is Charm. */
+@font-face {
+  font-family: 'Portfolio Caption';
+  src:
+    local('Monotype Corsiva'),
+    local('MonotypeCorsiva'),
+    local('Monotype Corsiva Italic'),
+    url('./polaroid-caption.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --serif: 'Libre Baskerville', Georgia, serif;
+  --mono: 'Roboto Mono', ui-monospace, monospace;
+}
+
+body,
+.footer-copy h2,
+.footer-links h3 {
+  font-family: 'Urbanist', Arial, sans-serif;
+}
+
+.photo-caption {
+  font-family: 'Portfolio Caption', cursive;
+  font-style: normal;
+}
