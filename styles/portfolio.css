@@ -2235,3 +2235,46 @@ button[hidden],
     background-size: auto 14%, 1px 100%;
   }
 }
+.polaroid:focus,
+.playground-print:focus {
+  outline: none;
+}
+
+.polaroid:focus > .selection {
+  display: block;
+}
+
+.playground-print:is(:focus, .is-held)::before,
+.playground-print:is(:focus, .is-held)::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+}
+
+.playground-print:is(:focus, .is-held)::before {
+  inset: 2px;
+  border: 1.5px solid #0c8bff;
+}
+
+.playground-print:is(:focus, .is-held)::after {
+  inset: 0;
+  --handle-fill: linear-gradient(#fff, #fff);
+  --handle-border: linear-gradient(#087fff, #087fff);
+  background:
+    var(--handle-fill) left 1px top 1px / 4px 4px,
+    var(--handle-fill) right 1px top 1px / 4px 4px,
+    var(--handle-fill) left 1px bottom 1px / 4px 4px,
+    var(--handle-fill) right 1px bottom 1px / 4px 4px,
+    var(--handle-border) left top / 6px 6px,
+    var(--handle-border) right top / 6px 6px,
+    var(--handle-border) left bottom / 6px 6px,
+    var(--handle-border) right bottom / 6px 6px;
+  background-repeat: no-repeat;
+}
+.playground-print:is(:focus, .is-held)::before {
+  inset: -1px;
+}
+
+.playground-print:is(:focus, .is-held)::after {
+  inset: -3px;
+}
