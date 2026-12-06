@@ -2365,3 +2365,6 @@ button[hidden],
     background: linear-gradient(#65718236, #65718236) 56.2% center / 1px 100% no-repeat;
   }
 }
+.archive-hero .archive-frame::after {
+  opacity: 0.55;
+}
