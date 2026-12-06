@@ -1,0 +1,9 @@
+Suraj Ramesh portfolio
+
+Open index.html in your browser after extracting the entire ZIP. The second page is certifications.html. Both pages use the same portfolio-data.js file.
+
+To change content, open portfolio-data.js in a plain-text editor. Follow the comment above the section you want to change. Copy a whole entry to add another. Move it up or down in its list to change its position.
+
+Put photographs and screenshots in assets/images/, logos in assets/icons/, clips in assets/videos/, and your resume in assets/documents/. Set the matching path in portfolio-data.js, save the file, and refresh the page. Keep the folder names and filename capitalization consistent.
+
+Each project's switchSeconds controls its thumbnail timing. Each screen accepts a video or a list of images. A single image stays still. To send visitors to an external case study, enter its address in that project's url field. Each certificate has its own url field for its issuing provider's verification link.
