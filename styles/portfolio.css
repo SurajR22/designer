@@ -2208,3 +2208,30 @@ button[hidden],
     margin: 0.65rem 0.65rem 0;
   }
 }
+.archive-frame {
+  padding-inline-start: clamp(1rem, 2vw, 2rem);
+}
+@media (width > 760px) {
+  .archive-frame > .guides {
+    display: none;
+  }
+
+  .archive-frame::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    border: 1px solid #65718224;
+    background:
+      url('../assets/images/backgrounds/certifications-golden-ratio.svg')
+        84% 9% / auto min(42%, 11rem) no-repeat,
+      linear-gradient(#65718224, #65718224) 56.2% center / 1px 100% no-repeat;
+  }
+}
+@media (760px < width <= 980px) {
+  .archive-frame::before {
+    background-position: 84% 3%, 56.2% center;
+    background-size: auto 14%, 1px 100%;
+  }
+}

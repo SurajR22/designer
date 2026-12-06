@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 325.6068 202"
+  preserveAspectRatio="xMidYMid meet" fill="none" stroke="#657182" stroke-width="1">
+  <rect x="0" y="0" width="323.6068" height="200"
+    stroke-opacity=".17" vector-effect="non-scaling-stroke" />
+  <path stroke-opacity=".17" vector-effect="non-scaling-stroke"
+    d="M200 0V200
+       M200 123.6068H323.6068
+       M247.2136 123.6068V200
+       M200 152.7864H247.2136
+       M229.1796 123.6068V152.7864
+       M229.1796 141.6408H247.2136
+       M236.068 141.6408V152.7864
+       M229.1796 145.898H236.068" />
+  <path stroke-opacity=".27" vector-effect="non-scaling-stroke"
+    d="M0 200
+       A200 200 0 0 1 200 0
+       A123.6068 123.6068 0 0 1 323.6068 123.6068
+       A76.3932 76.3932 0 0 1 247.2136 200
+       A47.2136 47.2136 0 0 1 200 152.7864
+       A29.1796 29.1796 0 0 1 229.1796 123.6068
+       A18.034 18.034 0 0 1 247.2136 141.6408
+       A11.1456 11.1456 0 0 1 236.068 152.7864
+       A6.8884 6.8884 0 0 1 229.1796 145.898" />
+</svg>
