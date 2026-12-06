@@ -41,6 +41,14 @@ window.PORTFOLIO = {
     meta: ['Suraj Ramesh', 'UI/UX Designer', '3.5+ years', 'Chennai, India'],
     lines: ['Designing smart interfaces making', 'complex platforms'],
     accent: 'user friendly',
+    accentReveal: {
+      phrases: ['user friendly', 'easy to use', 'intuitive'],
+      startDelayMs: 0, // Wait before the first reveal.
+      revealMs: 650,   // Time for all letters to settle.
+      holdMs: 2400,    // Time to read each finished phrase.
+      tickMs: 50,      // Time between character changes.
+      loop: true,      // Set to false to finish on the last phrase.
+    },
     introduction:
       'Specializing in Learning Management Systems, e-learning ecosystems, and data-heavy dashboards. At White House Business Solutions, I own the full design lifecycle—from discovery to developer handoff.',
     actions: [
@@ -291,13 +299,6 @@ window.PORTFOLIO = {
         images: ['assets/images/screens/pawscout-home.webp'],
         switchSeconds: 4,
       },
-      {
-        title: 'PawScout · Milo’s home',
-        alt: 'PawScout mobile dashboard for Milo',
-        video: 'assets/videos/cms.mp4',
-        images: [''],
-        switchSeconds: 4,
-      },
     ],
     web: [
       {
@@ -514,7 +515,7 @@ window.PORTFOLIO = {
     previewLabel: 'Project preview',
     emptyCertificates: 'No certificates to display.',
     icons: {
-      right: 'assets/icons/interface/arrow-external.svg',
+      right: 'assets/icons/interface/arrow-right.svg',
       up: 'assets/icons/interface/arrow-up.svg',
       external: 'assets/icons/interface/arrow-external.svg',
       work: 'assets/icons/interface/work.svg',
