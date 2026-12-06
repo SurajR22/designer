@@ -263,9 +263,20 @@ function screensSection(group, index) {
         island.className = 'phone-island';
         device.append(island);
       }
-      device.addEventListener('click', () =>
-        imageViewer.open([item], 0, device, mode.label, pl.state()),
-      );
+      device.addEventListener('click', () => {
+  const groups = mode.items.map((screen) =>
+    clean(screen.video)
+      ? [screen]
+      : imageList(screen).map((image) => ({ ...screen, images: [image] })),
+  );
+
+  const entry = mode.items.indexOf(item);
+  const state = pl.state();
+  const slide = clamp(state.index, 0, groups[entry].length - 1);
+  const start = groups.slice(0, entry).flat().length + slide;
+
+  imageViewer.open(groups.flat(), start, device, mode.label, state);
+});
       grid.append(device);
     }
   }
@@ -344,7 +355,20 @@ function certificateCard(p, c, group, i) {
     const preview = button(c.title, 'certificate-title');
     preview.dataset.cursor = ui.enlarge;
     preview.setAttribute('aria-haspopup', 'dialog');
-    preview.addEventListener('click', () => imageViewer.open([c], 0, preview, p.name));
+preview.addEventListener('click', () => {
+  const gallery = validProviders(group).flatMap((provider) =>
+    provider.certificates.filter((certificate) => certificate.image),
+  );
+
+  const items = gallery.map((certificate) => ({
+    ...certificate,
+    description: [
+      certificate.description,
+    ].filter(Boolean).join(' · '),
+  }));
+
+  imageViewer.open(items, gallery.indexOf(c), preview, group.label);
+});
     heading.append(preview);
     card.append(heading);
   } else {

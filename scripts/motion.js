@@ -138,6 +138,24 @@ function setupDepth() {
       if (on) a.setAttribute('aria-current', 'location');
       else a.removeAttribute('aria-current');
     }
+        if (stack.length > 1 && !reducedMotion.matches) {
+      const positions = stack.map((card) => ({
+        top: card.getBoundingClientRect().top,
+        pin: parseFloat(card.style.getPropertyValue('--pin-top')),
+        height: card.offsetHeight,
+      }));
+
+      let depth = 0;
+      for (let i = stack.length - 2; i >= 0; i--) {
+        const current = positions[i];
+        const next = positions[i + 1];
+        const start = current.pin + current.height;
+        depth += clamp((start - next.top) / Math.max(1, start - next.pin), 0, 1);
+
+        stack[i].style.setProperty('--stack-scale', Math.max(0.8, 1 - depth * 0.05).toFixed(3));
+        stack[i].style.setProperty('--stack-brightness', (0.65 ** depth).toFixed(3));
+      }
+    }
     if (process) {
       const r = process.getBoundingClientRect();
       const progress = reducedMotion.matches
@@ -157,7 +175,7 @@ function setupDepth() {
     offset = header.offsetHeight;
     extent = Math.max(0, document.documentElement.scrollHeight - innerHeight);
     stack.forEach((card, i) => {
-      const ideal = offset + 12 + Math.min(i, 3) * 5;
+      const ideal = offset + 12 + Math.min(i, 3) * 20;
       card.style.setProperty(
         '--pin-top',
         Math.min(ideal, innerHeight - card.offsetHeight - 12) + 'px',

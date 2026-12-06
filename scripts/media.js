@@ -8,6 +8,28 @@ function hasMedia(entry) {
   return !!clean(entry?.video) || imageList(entry).length > 0;
 }
 
+function fitMobileVideoFrame(host, video) {
+  const device = host.closest('.mobile-device');
+  if (!device || !video.videoWidth || !video.videoHeight) return;
+
+  const frame = device.getBoundingClientRect();
+  const screen = host.getBoundingClientRect();
+  if (!frame.width || !frame.height || !screen.width || !screen.height) return;
+
+  const previousRatio = device.style.aspectRatio;
+  const island = device.querySelector('.phone-island');
+  const islandWasHidden = island?.hidden;
+  // Account for the bezel so the inner screen matches the video.
+  const bezelRatio = (frame.width / screen.width) * (screen.height / frame.height);
+  device.style.aspectRatio = String((video.videoWidth / video.videoHeight) * bezelRatio);
+  if (island) island.hidden = true;
+
+  return () => {
+    device.style.aspectRatio = previousRatio;
+    if (island) island.hidden = islandWasHidden;
+  };
+}
+
 // The same player is used by cards and the viewer. Only visible multi-image entries run a timer.
 function mountMedia(host, entry, options = {}) {
   const images = imageList(entry),
@@ -20,7 +42,8 @@ function mountMedia(host, entry, options = {}) {
     destroyed = false,
     timer = 0,
     observer,
-    video;
+    video,
+    restoreMobileFrame;
   const seconds = Number(entry.switchSeconds);
   const interval = Number.isFinite(seconds) && seconds > 0 ? Math.max(0.15, seconds) * 1000 : 4000;
   host.classList.add('media-surface');
@@ -117,6 +140,8 @@ function mountMedia(host, entry, options = {}) {
     v.addEventListener(
       'loadedmetadata',
       () => {
+        if (destroyed) return;
+        restoreMobileFrame = fitMobileVideoFrame(host, v);
         if (options.time && Number.isFinite(v.duration))
           v.currentTime = Math.min(options.time, v.duration);
       },
@@ -126,6 +151,8 @@ function mountMedia(host, entry, options = {}) {
       'error',
       () => {
         if (destroyed) return;
+        restoreMobileFrame?.();
+        restoreMobileFrame = undefined;
         v.remove();
         video = null;
         loadImages();
@@ -162,6 +189,7 @@ function mountMedia(host, entry, options = {}) {
     state: () => ({ index: current, time: video?.currentTime || 0 }),
     destroy() {
       destroyed = true;
+      restoreMobileFrame?.();
       stopTimer();
       observer?.disconnect();
       cleanups.forEach((fn) => fn());
@@ -209,7 +237,22 @@ const imageViewer = (() => {
     const item = collection[selected];
     player?.destroy();
     surface.classList.remove('media-missing');
-    player = mountMedia(surface, item, { full: true, ...(firstState || {}) });
+surface.replaceChildren();
+
+let target = surface;
+if (opener?.classList.contains('mobile-device')) {
+  const phone = element('div', 'mobile-device viewer-phone');
+  target = element('span', 'inner-screen');
+
+  const island = opener.querySelector('.phone-island')?.cloneNode();
+  if (island) island.hidden = false;
+
+  phone.append(target);
+  if (island) phone.append(island);
+  surface.append(phone);
+}
+
+player = mountMedia(target, item, { full: true, ...(firstState || {}) });
     firstState = null;
     title.textContent = item.title || item.alt || '';
     description.textContent = item.description || '';

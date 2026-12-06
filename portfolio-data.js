@@ -92,13 +92,13 @@ window.PORTFOLIO = {
     action: 'View project',
     projects: [
       {
-        title: 'Holi Dash',
-        subtitle: 'Colour meets play',
+        title: 'PulseGrid LMS:',
+        subtitle: 'Unified Enterprise Learning & Skill Analytics Ecosystem',
         role: 'UI/UX Designer',
         description:
-          'A colour-catching game concept for Freshpick’s Holi campaign. I shaped the flow, playful visuals and reward moments to make a grocery run feel like part of the celebration.',
+          'Redesigned a legacy corporate learning management system into a modular, role-based workspace. Streamlined course authoring, reduced learner drop-off through adaptive progress tracking, and introduced high-contrast data dashboards for L&D managers.',
         tags: ['UI/UX Design', 'Game Art', 'Gamification'],
-        url: '',
+        url: 'https://www.behance.net/',
         switchSeconds: 4.5,
         images: [
           'assets/images/projects/glass-orbit.jpg',
@@ -166,7 +166,7 @@ window.PORTFOLIO = {
           {
             title: 'UI/UX Designer',
             highlights:
-              'iLearnBay LMS platform, collection management system, and garment factory workflows.',
+              'ilearnbay LMS platform, collection management system, and garment factory workflows.',
             bullets: [
               'Designed web and mobile interfaces across learning management, collection management, and garment factory domains.',
               'Created wireframes, high-fidelity mockups, and interactive prototypes in Figma and Framer.',
@@ -295,12 +295,54 @@ window.PORTFOLIO = {
       {
         title: 'PawScout · Milo’s home',
         alt: 'PawScout mobile dashboard for Milo',
+        video: 'assets/videos/cms.mp4',
+        images: ['assets/images/screens/pawscout-home.webp'],
+        switchSeconds: 4,
+      },
+      {
+        title: 'PawScout · Milo’s home',
+        alt: 'PawScout mobile dashboard for Milo',
+        video: 'assets/videos/hotstar.mp4',
+        images: [''],
+        switchSeconds: 4,
+      },
+      {
+        title: 'PawScout · Milo’s home',
+        alt: 'PawScout mobile dashboard for Milo',
+        video: 'assets/videos/cms.mp4',
+        images: ['assets/images/screens/pawscout-home.webp'],
+        switchSeconds: 4,
+      },
+      {
+        title: 'PawScout · Milo’s home',
+        alt: 'PawScout mobile dashboard for Milo',
         video: '',
         images: ['assets/images/screens/pawscout-home.webp'],
         switchSeconds: 4,
       },
     ],
     web: [
+      {
+        title: 'StitchBetter · LMS interface study',
+        alt: 'StitchBetter learning dashboard and course screens',
+        video: '',
+        images: ['assets/images/screens/stitchbetter-lms.webp'],
+        switchSeconds: 5,
+      },
+      {
+        title: 'StitchBetter · LMS interface study',
+        alt: 'StitchBetter learning dashboard and course screens',
+        video: '',
+        images: ['assets/images/screens/stitchbetter-lms.webp'],
+        switchSeconds: 5,
+      },
+      {
+        title: 'StitchBetter · LMS interface study',
+        alt: 'StitchBetter learning dashboard and course screens',
+        video: '',
+        images: ['assets/images/screens/stitchbetter-lms.webp'],
+        switchSeconds: 5,
+      },
       {
         title: 'StitchBetter · LMS interface study',
         alt: 'StitchBetter learning dashboard and course screens',
@@ -345,7 +387,7 @@ window.PORTFOLIO = {
             title: 'Become a UX Designer from Scratch',
             date: '2022-04-21',
             id: '126888-2022-735627',
-            url: 'https://www.interaction-design.org/suraj-ramesh',
+            url: 'https://ixdf.org/members/suraj-ramesh/certificate/course/26cf9f6b-2807-461c-ae8e-322ce0f00b1b',
             image: 'assets/images/certificates/02-become-a-ux-designer-from-scratch.jpg',
           },
           {
@@ -453,6 +495,54 @@ window.PORTFOLIO = {
         title: 'PawScout · Pet monitoring app',
         alt: 'PawScout mobile app concept',
         position: '50% 51%',
+      },
+      {
+        image: 'assets/images/screens/stitchbetter-lms.webp',
+        title: 'StitchBetter · Learning dashboard',
+        alt: 'Learning dashboard design for StitchBetter',
+        position: '50% 50%',
+      },
+      {
+        image: 'assets/images/screens/stitchbetter-lms.webp',
+        title: 'StitchBetter · Learning dashboard',
+        alt: 'Learning dashboard design for StitchBetter',
+        position: '50% 50%',
+      },
+      {
+        image: 'assets/images/screens/stitchbetter-lms.webp',
+        title: 'StitchBetter · Learning dashboard',
+        alt: 'Learning dashboard design for StitchBetter',
+        position: '50% 50%',
+      },
+      {
+        image: 'assets/images/screens/stitchbetter-lms.webp',
+        title: 'StitchBetter · Learning dashboard',
+        alt: 'Learning dashboard design for StitchBetter',
+        position: '50% 50%',
+      },
+      {
+        image: 'assets/images/screens/stitchbetter-lms.webp',
+        title: 'StitchBetter · Learning dashboard',
+        alt: 'Learning dashboard design for StitchBetter',
+        position: '50% 50%',
+      },
+      {
+        image: 'assets/images/screens/stitchbetter-lms.webp',
+        title: 'StitchBetter · Learning dashboard',
+        alt: 'Learning dashboard design for StitchBetter',
+        position: '50% 50%',
+      },
+      {
+        image: 'assets/images/screens/stitchbetter-lms.webp',
+        title: 'StitchBetter · Learning dashboard',
+        alt: 'Learning dashboard design for StitchBetter',
+        position: '50% 50%',
+      },
+      {
+        image: 'assets/images/screens/stitchbetter-lms.webp',
+        title: 'StitchBetter · Learning dashboard',
+        alt: 'Learning dashboard design for StitchBetter',
+        position: '50% 50%',
       },
       {
         image: 'assets/images/screens/stitchbetter-lms.webp',
