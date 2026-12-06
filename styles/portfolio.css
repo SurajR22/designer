@@ -2278,3 +2278,90 @@ button[hidden],
 .playground-print:is(:focus, .is-held)::after {
   inset: -3px;
 }
+/* Responsive golden spiral for the certifications header. */
+.archive-hero .archive-frame {
+  --certificate-spiral: url('data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%22-1%20-1%20325.6068%20202%22%20fill=%22none%22%20stroke=%22%235c6370%22%20stroke-width=%221%22%20preserveAspectRatio=%22xMidYMid%20meet%22%3E%3Cpath%20d=%22M200%200V200%20M200%20123.6068H323.6068%20M247.2136%20123.6068V200%20M200%20152.7864H247.2136%20M229.1796%20123.6068V152.7864%20M229.1796%20141.6408H247.2136%20M236.068%20141.6408V152.7864%20M229.1796%20145.898H236.068%22%20stroke-opacity=%22.125%22%20vector-effect=%22non-scaling-stroke%22%20/%3E%3Cpath%20d=%22M0%20200%20A200%20200%200%200%201%20200%200%20A123.6068%20123.6068%200%200%201%20323.6068%20123.6068%20A76.3932%2076.3932%200%200%201%20247.2136%20200%20A47.2136%2047.2136%200%200%201%20200%20152.7864%20A29.1796%2029.1796%200%200%201%20229.1796%20123.6068%20A18.034%2018.034%200%200%201%20247.2136%20141.6408%20A11.1456%2011.1456%200%200%201%20236.068%20152.7864%20A6.8884%206.8884%200%200%201%20229.1796%20145.898%22%20stroke-opacity=%22.29%22%20vector-effect=%22non-scaling-stroke%22%20/%3E%3C/svg%3E');
+}
+.archive-hero .archive-frame > .guides {
+  display: none;
+}
+.archive-hero .archive-frame::before,
+.archive-hero .archive-frame::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+}
+.archive-hero .archive-frame::before {
+  inset: 0;
+  border: 1px solid #65718236;
+  background: none;
+}
+.archive-hero .archive-frame::after {
+  inset: 0.75rem clamp(1rem, 2vw, 2rem) 0.75rem 49%;
+  background: var(--certificate-spiral) 80% center / contain no-repeat;
+  mask-image: linear-gradient(#000 0 46%, #000a 76%, #0004);
+}
+
+@media (max-width: 900px) {
+  .archive-hero::before {
+    background:
+      radial-gradient(ellipse at 94% 0%, #eae8fb 0%, transparent 65%),
+      radial-gradient(ellipse at 75% 38%, #fbedf6 0%, transparent 68%),
+      #fff;
+  }
+  .archive-hero .archive-frame {
+    display: block;
+    padding: 1.5625rem 1rem 1.3125rem;
+  }
+  .archive-hero .archive-frame::after {
+    inset: 1rem 0.6875rem auto auto;
+    width: min(83%, 19rem);
+    aspect-ratio: 325.6068 / 202;
+    background-position: center;
+    mask-image: linear-gradient(#000 0 46%, #0008 78%, transparent);
+  }
+  .archive-hero .crumbs {
+    margin-bottom: 1rem;
+    font-size: 0.6875rem;
+  }
+  .archive-hero .archive-intro h1 {
+    margin-bottom: 0.75rem;
+    font-size: clamp(1.94rem, 9.5vw, 2.44rem);
+    line-height: 1.12;
+  }
+  .archive-hero .archive-intro > p {
+    max-width: 34ch;
+    font-size: 1rem;
+    line-height: 1.55;
+    text-wrap: pretty;
+  }
+  .archive-hero .stats {
+    justify-content: space-between;
+    gap: 0.875rem 0.5rem;
+    max-width: 32rem;
+    margin-top: 1.7rem;
+    padding: 0;
+  }
+  .archive-hero .stats > div {
+    min-width: 0;
+    max-width: 100%;
+    gap: 0.375rem;
+  }
+  .archive-hero .stats dd {
+    font-size: clamp(1.7rem, 8.3vw, 2.125rem);
+    letter-spacing: -0.04em;
+    overflow-wrap: anywhere;
+  }
+  .archive-hero .stats dt {
+    font-size: clamp(0.65rem, 2.8vw, 0.6875rem);
+  }
+  .archive-hero .stats > div:nth-child(3) dt {
+    max-width: 9ch;
+  }
+}
+@media (width > 900px) {
+  .archive-hero .archive-frame::before {
+    background: linear-gradient(#65718236, #65718236) 56.2% center / 1px 100% no-repeat;
+  }
+}
