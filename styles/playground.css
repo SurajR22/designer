@@ -1,177 +1,213 @@
 .play-area {
   margin-top: var(--space);
-  padding-bottom: var(--space);
-}
-.playground-floor::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background-image: var(--paper-texture, none);
-  background-size: 180px;
-  opacity: 0.09;
-  mix-blend-mode: soft-light;
-}
-.playground-toolbar {
-  color: white;
-}
-.playground-board {
-  width: 100%;
-  border-radius: 18px;
-  overflow: clip;
-  box-shadow: 0 12px 32px #1f24301a;
-  background: #161615;
-  border-block: 1px solid #41403e;
-}
-.playground-toolbar {
-  display: flex;
-  gap: 1.2rem;
-  align-items: center;
-  padding: 0.75rem clamp(1rem, 3.5vw, 3.1rem);
-  min-height: 4rem;
-  background: #191817;
-  border-bottom: 1px solid #373735;
-}
-.playground-dots,
-.playground-actions {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  flex: none;
-}
-.playground-dots i {
-  width: 0.68rem;
-  height: 0.68rem;
-  border-radius: 50%;
-  background: #fa6a61;
-}
-.playground-dots i:nth-child(2) {
-  background: #f2c452;
-}
-.playground-dots i:nth-child(3) {
-  background: #74c55c;
-}
-.playground-instructions {
-  font: 400 0.83rem/1.5 var(--mono);
-  color: #eeeae1;
-}
-.touch-instruction {
-  display: none;
-}
-.playground-actions {
-  margin-left: auto;
-  gap: 0.7rem;
-}
-.playground-actions button {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  border-radius: 3rem;
-  border: 1px solid #85837e;
-  color: #fff;
-  padding: 0.5rem 1.15rem;
-  min-height: 2.5rem;
-}
-.playground-actions svg {
-  width: 1rem;
-  height: 1rem;
-  flex: none;
-}
-.playground-actions button[aria-pressed='true'] {
-  color: var(--title);
-  background: white;
-  border-color: white;
-}
-.playground-floor {
-  position: relative;
-  overflow: clip;
-  isolation: isolate;
-  height: var(--board-height, clamp(20rem, 38vw, 33rem));
-  background:
-    radial-gradient(circle, #faf8ee15 0.7px, transparent 0.95px) 0 0/22px 22px,
-    radial-gradient(ellipse at 0 0, #24253235, transparent 65%),
-    #151514;
-}
-.playground-print {
-  position: absolute;
-  top: 0;
-  left: 0;
-  display: block;
-  width: var(--print-width);
-  height: var(--print-height);
-  padding: clamp(2px, 0.31vw, 5px);
-  border-radius: 0;
-  background: white;
-  box-shadow: 0 0.3rem 0.8rem #0005;
-  user-select: none;
-  -webkit-user-select: none;
-  touch-action: none;
-  -webkit-touch-callout: none;
-  cursor: grab;
-  transform-origin: center;
-}
-.playground-print img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  pointer-events: none;
-}
-.playground-print.is-held {
-  box-shadow: 0 0.7rem 1.35rem #0008;
-  cursor: grabbing;
-}
-.playground-floor.arranging .playground-print {
-  transition: transform 0.42s cubic-bezier(0.2, 0.75, 0.25, 1);
 }
 
-.playground-actions button::before {
-  content: '';
-  display: inline-block;
-  width: 14px;
-  height: 14px;
+.playground-vr-sequence {
+  height: 405vh;
+  height: 405svh;
+}
+
+.playground-vr-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
   background:
-    linear-gradient(currentColor, currentColor) 0 0/6px 6px,
-    linear-gradient(currentColor, currentColor) 8px 0/6px 6px,
-    linear-gradient(currentColor, currentColor) 0 8px/6px 6px,
-    linear-gradient(currentColor, currentColor) 8px 8px/6px 6px;
-  background-repeat: no-repeat;
+    radial-gradient(ellipse at 72% 26%, #ebeaf8, transparent 58%),
+    radial-gradient(ellipse at 23% 69%, #faf0eb, transparent 55%),
+    #faf9f7;
 }
-#playground-scatter::before {
-  transform: rotate(-16deg);
+
+.playground-vr-stage[data-immersive] {
+  z-index: 75;
 }
-@media (pointer: coarse) {
-  .touch-instruction {
-    display: inline;
+
+.playground-vr-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .95fr);
+  align-items: center;
+  align-content: center;
+  column-gap: clamp(1.75rem, 5vw, 6rem);
+  height: 100%;
+  padding-block: clamp(2rem, 6vh, 4rem);
+}
+
+.playground-vr-copy {
+  opacity: var(--vr-copy, 1);
+}
+
+.playground-vr-copy .section-head {
+  display: block;
+  margin: 0;
+}
+
+.playground-vr-copy .section-intro {
+  max-width: min(36rem, 100%);
+  margin: 1rem 0 0;
+  text-align: left;
+}
+
+.playground-vr-product {
+  width: min(100%, 67vh, 39rem);
+  width: min(100%, 67svh, 39rem);
+  aspect-ratio: 3 / 2;
+  justify-self: center;
+  pointer-events: none;
+}
+
+.playground-vr-headset {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-origin: 43% 56%;
+  transform: translate3d(var(--vr-x, 0px), var(--vr-y, 0px), 0)
+    perspective(1000px) scale(var(--vr-zoom, .92))
+    rotateY(var(--vr-yaw, -20deg)) rotateZ(var(--vr-tilt, -6deg));
+}
+
+.playground-vr-headset img {
+  width: 100%;
+  height: auto;
+}
+
+.playground-vr-headset::after {
+  content: '';
+  position: absolute;
+  inset: 33% 25% 21% 11%;
+  background: radial-gradient(ellipse, #000 42%, transparent 72%);
+  opacity: var(--vr-glass, 0);
+}
+
+.playground-vr-enter,
+.playground-vr-exit {
+  position: absolute;
+  z-index: 2;
+  bottom: max(.9rem, env(safe-area-inset-bottom));
+  inset-inline: 1rem;
+  margin: 0;
+  font: 500 .72rem/1.4 var(--mono, monospace);
+  text-align: center;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
+.playground-vr-enter {
+  opacity: var(--vr-enter, 1);
+}
+
+.playground-vr-visor {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  overflow: hidden;
+  background: #000;
+  color: #e7e6eb;
+  opacity: var(--vr-black, 0);
+}
+
+.playground-vr-visor[inert] {
+  pointer-events: none;
+}
+
+.playground-vr-art {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  opacity: 0;
+  transform: scale(.96);
+  transition: transform .55s cubic-bezier(.2, .8, .3, 1), opacity .4s;
+}
+
+.playground-vr-art[data-dragging] {
+  cursor: grabbing;
+}
+
+.playground-vr-art:focus-visible {
+  outline: 2px solid #8abaff;
+  outline-offset: -5px;
+}
+
+.playground-vr-visor[data-open] .playground-vr-art {
+  opacity: 1;
+  transform: none;
+}
+
+.playground-vr-visor::before,
+.playground-vr-visor::after {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  width: 10%;
+  z-index: 1;
+  -webkit-backdrop-filter: blur(1.8px);
+  backdrop-filter: blur(1.8px);
+  pointer-events: none;
+}
+
+.playground-vr-visor::before {
+  left: 0;
+  -webkit-mask-image: linear-gradient(90deg, #000, transparent);
+  mask-image: linear-gradient(90deg, #000, transparent);
+}
+
+.playground-vr-visor::after {
+  right: 0;
+  -webkit-mask-image: linear-gradient(270deg, #000, transparent);
+  mask-image: linear-gradient(270deg, #000, transparent);
+}
+
+.playground-vr-exit {
+  bottom: max(var(--vr-exit-bottom, .9rem), env(safe-area-inset-bottom));
+}
+
+@media (max-width: 720px) and (orientation: portrait) {
+  .playground-vr-intro {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: clamp(1.1rem, 4vh, 2.75rem);
+    padding-block: 1.5rem 2.5rem;
   }
-  .mouse-instruction {
+
+  .playground-vr-product {
+    width: min(80vw, 43vh, 22rem);
+    width: min(80vw, 43svh, 22rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .playground-vr-sequence,
+  .playground-vr-stage {
+    position: relative;
+    height: auto;
+  }
+
+  .playground-vr-intro {
+    min-height: 55vh;
+    min-height: 55svh;
+  }
+
+  .playground-vr-headset {
+    transform: none;
+  }
+
+  .playground-vr-enter {
     display: none;
   }
-}
-@media (max-width: 700px) {
-  .playground-toolbar {
-    gap: 0.65rem;
-    padding: 0.55rem 0.75rem;
-    flex-wrap: wrap;
+
+  .playground-vr-visor {
+    position: relative;
+    height: 100vh;
+    height: 100svh;
   }
-  .playground-instructions {
-    order: 3;
-    flex-basis: 100%;
-    font-size: 0.75rem;
-  }
-  .playground-dots i {
-    width: 0.5rem;
-    height: 0.5rem;
-  }
-  .playground-actions {
-    gap: 0.4rem;
-  }
-  .playground-actions button {
-    padding: 0.25rem 0.7rem;
-    min-height: 2.25rem;
-    font-size: 0.85rem;
-  }
-  .playground-board {
-    border-radius: 12px;
+
+  .playground-vr-art {
+    transition: none;
   }
 }

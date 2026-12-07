@@ -219,6 +219,10 @@ function setupCursor() {
       hide();
       return;
     }
+    if (target.closest('[data-native-cursor]')) {
+      root.classList.remove('with-pointer');
+      return;
+    }
     const label = target.closest('[data-cursor]')?.dataset.cursor || ui.cursor;
     if (tag.textContent !== label) tag.textContent = label;
     pointer.style.transform = `translate3d(${x}px,${y}px,0)`;

@@ -486,39 +486,38 @@ function certificationPage(group) {
   return page;
 }
 function playgroundSection(group, index) {
-  if (!list(group.items).some((i) => i.image)) return;
+  if (!list(group.items).some((item) => clean(item.image))) return;
   const section = element('section', 'play-area');
   section.id = 'playground';
-  const outer = element('div', 'shell');
-  outer.append(renderHeading(section, group, index));
-  const board = element('div', 'playground-board');
-  const toolbar = element('div', 'playground-toolbar'),
-    dots = element('span', 'playground-dots');
-  dots.setAttribute('aria-hidden', 'true');
-  dots.append(element('i'), element('i'), element('i'));
-  const instructions = element('p', 'playground-instructions');
-  instructions.append(
-    element('span', 'mouse-instruction', group.instructions),
-    element('span', 'touch-instruction', group.touchInstructions),
+
+  const sequence = element('div', 'playground-vr-sequence');
+  const stage = element('div', 'playground-vr-stage');
+  const intro = element('div', 'shell playground-vr-intro');
+  const copy = element('div', 'playground-vr-copy');
+  copy.append(renderHeading(section, group, index));
+
+  const product = element('div', 'playground-vr-product');
+  product.setAttribute('aria-hidden', 'true');
+  const headset = element('div', 'playground-vr-headset');
+  const render = picture(group.headset || 'assets/images/playground/vr-headset.webp');
+  render.width = 960;
+  render.height = 640;
+  headset.append(render);
+  product.append(headset);
+  intro.append(copy, product);
+
+  const visor = element('div', 'playground-vr-visor');
+  visor.inert = true;
+  const artwork = element('canvas', 'playground-vr-art');
+  artwork.tabIndex = 0;
+  artwork.setAttribute('data-native-cursor', '');
+  artwork.setAttribute(
+    'aria-label',
+    'Playground artwork. Use the left and right arrow keys to move the images and Space to pause or resume.',
   );
-  const controls = element('div', 'playground-actions');
-  for (const key of ['scatter', 'tidy']) {
-    const b = button(group[key], '');
-    b.id = 'playground-' + key;
-    b.setAttribute('aria-pressed', String(key === 'scatter'));
-    controls.append(b);
-  }
-  toolbar.append(dots, instructions, controls);
-  const floor = element('div', 'playground-floor');
-  floor.setAttribute('role', 'group');
-  floor.setAttribute('aria-label', group.label);
-  board.append(toolbar, floor);
-  const status = element('span', 'sr-only');
-  status.id = 'playground-status';
-  status.setAttribute('role', 'status');
-  outer.append(board, status);
-  section.append(outer);
-  if (group.texture)
-    section.style.setProperty('--paper-texture', 'url(' + JSON.stringify(group.texture) + ')');
+  visor.append(artwork, element('p', 'playground-vr-exit', 'Scroll down to exit ↓'));
+  stage.append(intro, element('p', 'playground-vr-enter', 'Scroll to enter ↓'), visor);
+  sequence.append(stage);
+  section.append(sequence);
   return section;
 }

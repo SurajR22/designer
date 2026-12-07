@@ -490,19 +490,16 @@ window.PORTFOLIO = {
     ],
   },
 
-  // Creative Playground. Copy a print, then replace its image and title. Optional thumbnail/position set its crop.
-  // The full image opens on double-click or double-tap. Keep the images raw, without a paper border.
+  // Creative Playground. Add or reorder images in items. The visor displays the whole artwork.
   playground: {
     label: 'Creative Playground',
     title: 'No brief,',
     italic: 'just curiosity.',
     intro:
       'Experiments, side quests, and ideas that never found a client. Made mostly for the fun of making them.',
-    instructions: 'Drag an image to move it, throw to slide it. Double-click to look closer.',
-    touchInstructions: 'Drag to toss. Double-tap an image to open it.',
-    scatter: 'Scatter',
-    tidy: 'Tidy',
-    texture: 'assets/images/backgrounds/playground-paper.jpg',
+    headset: 'assets/images/playground/vr-headset.webp',
+    // Visor speed in pixels per second. 60 is slower, 120 is faster, and 0 turns autoplay off.
+    marqueeSpeed: 90,
     items: [
       {
         image: 'assets/images/playground/pawscout.webp',
