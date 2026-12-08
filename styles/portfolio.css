@@ -2413,3 +2413,10 @@ button[hidden],
   top: calc(-1.4rem - 1px);
   height: calc(100% + 1.4rem + 1px);
 }
+#experience,
+#process,
+#skills,
+#screens,
+#certificates {
+  padding-block-start: calc(var(--space) + 40px);
+}
