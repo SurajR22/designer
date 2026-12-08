@@ -14,10 +14,7 @@
   height: 100svh;
   overflow: hidden;
   isolation: isolate;
-  background:
-    radial-gradient(ellipse at 72% 26%, #ebeaf8, transparent 58%),
-    radial-gradient(ellipse at 23% 69%, #faf0eb, transparent 55%),
-    #faf9f7;
+  background: #fff;
 }
 
 .playground-vr-stage[data-immersive] {
