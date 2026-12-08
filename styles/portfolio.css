@@ -1973,7 +1973,7 @@ button[hidden],
 
   .work-stack:has(> .project-card + .project-card)::after {
     content: '';
-    height: calc(400px - clamp(2.75rem, 5.5vw, 6rem));
+    height: calc(180px - clamp(2.75rem, 5.5vw, 6rem));
   }
 }
 @font-face {
@@ -2393,4 +2393,19 @@ button[hidden],
   #contact .footer-main::before {
     background: none;
   }
+}
+@media screen and (max-width: 760px) {
+  .work-stack > .project-card {
+    position: relative;
+    top: auto;
+    transform: none;
+    opacity: 1;
+  }
+
+  .work-stack:has(> .project-card + .project-card)::after {
+    content: none;
+  }
+}
+:not(.hero-title, .hero-title *) {
+  letter-spacing: normal !important;
 }
