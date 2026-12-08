@@ -32,7 +32,7 @@ window.PORTFOLIO = {
       { label: 'Resume', contact: 'resume' },
     ],
     heroGuides: 'assets/images/backgrounds/hero-guides.svg',
-    footerGuides: 'assets/images/backgrounds/footer-guides.svg',
+    footerGuides: '',
   },
 
   // Hero. Change either headline line or its italic ending. Copy a photo entry to add a print.
