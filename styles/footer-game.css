@@ -1,0 +1,101 @@
+@font-face {
+  font-family: 'Press Start 2P';
+  src: url('../assets/fonts/PressStart2P-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-display: swap;
+}
+
+.footer-runner {
+  --runner-inset: clamp(16px, 2vw, 28px);
+  position: relative;
+  width: 100%;
+  height: clamp(248px, 26vw, 352px);
+  overflow: hidden;
+  border-top: 1px solid var(--rule);
+  background: #f3f3ff;
+  font-family: 'Press Start 2P', var(--mono);
+  font-weight: 400;
+}
+
+.footer-runner canvas,
+.footer-runner .runner-input {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.footer-runner .runner-input {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: var(--runner-inset) 12px 0;
+  touch-action: manipulation;
+}
+
+.footer-runner .runner-prompt strong,
+.footer-runner .runner-prompt small,
+.footer-runner .runner-hud b {
+  display: block;
+  font-weight: 400;
+}
+
+.footer-runner .runner-prompt strong {
+  font-size: clamp(9px, 1.2vw, 16px);
+  line-height: 1.5;
+}
+
+.footer-runner .runner-prompt small {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: clamp(8px, 0.8vw, 10px);
+  line-height: 1.6;
+}
+
+.footer-runner .runner-hud {
+  position: absolute;
+  top: var(--runner-inset);
+  right: clamp(12px, 3.25vw, 48px);
+  display: flex;
+  gap: clamp(12px, 1.9vw, 27px);
+  font-size: clamp(8px, 0.9vw, 12px);
+  line-height: 1.6;
+  text-align: right;
+  pointer-events: none;
+}
+
+.footer-runner .runner-hud b {
+  margin-top: 6px;
+}
+
+.footer-runner .runner-hud span:first-child b {
+  color: #5752ba;
+}
+
+.footer-runner .runner-input:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+.footer-runner .runner-input:focus-visible .runner-prompt small,
+.footer-runner[data-state="running"] .runner-input:focus-visible + .runner-hud span:first-child {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+#depth.depth-over-game {
+  visibility: hidden;
+}
+
+@media (max-width: 640px) {
+  .footer-runner .runner-hud {
+    top: calc(var(--runner-inset) + 46px);
+  }
+}
+
+@media print {
+  .footer-runner {
+    display: none;
+  }
+}
