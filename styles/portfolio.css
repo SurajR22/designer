@@ -2420,3 +2420,10 @@ button[hidden],
 #certificates {
   padding-block-start: calc(var(--space) + 40px);
 }
+#contact .footer-links h3 {
+  font-family: 'Urbanist', Arial, sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.018em;
+  text-transform: uppercase;
+}

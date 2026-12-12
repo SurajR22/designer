@@ -5,6 +5,10 @@
   font-display: swap;
 }
 
+#contact .footer-main::before {
+  border-block-end: 0;
+}
+
 .footer-runner {
   --runner-inset: clamp(16px, 2vw, 28px);
   position: relative;
