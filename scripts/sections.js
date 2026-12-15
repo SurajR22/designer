@@ -515,7 +515,7 @@ function playgroundSection(group, index) {
     'aria-label',
     'Playground artwork. Use the left and right arrow keys to move the images and Space to pause or resume.',
   );
-  visor.append(artwork, element('p', 'playground-vr-exit', 'Scroll down to exit ↓'));
+  visor.append(artwork, element('p', 'playground-vr-exit', 'Scroll to exit ↑ ↓'));
   stage.append(intro, element('p', 'playground-vr-enter', 'Scroll to enter ↓'), visor);
   sequence.append(stage);
   section.append(sequence);

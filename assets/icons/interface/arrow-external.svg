@@ -1,8 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="23" height="23" viewBox="0 0 23 23" fill="none"><g id="Group 5">
-<line id="Line 18" x1="4.68902" y1="17.8101" x2="11.689" y2="10.8101" stroke-width="1.2" stroke="#808080" />
-<mask id="stroke0_0_1" fill="white">
-<path d="M7.00195 6.12695L16.1943 15.3193L17.7264 4.59489L7.00195 6.12695Z" />
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M4 20.2043L12.5831 11.6211" stroke-width="1.5" stroke="#444444"/>
+<mask id="mask0_496_112" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="6" y="4" width="14" height="14">
+<path d="M6.83594 5.87856L18.1073 17.1499L19.9859 4L6.83594 5.87856Z" fill="white"/>
 </mask>
-<path id="Vector 2" d="M16.1943 15.3193L7.00195 6.12695L17.7264 4.59489L16.1943 15.3193Z" stroke-width="2.4" stroke="#808080" mask="url(#stroke0_0_1)" />
+<g mask="url(#mask0_496_112)">
+<path d="M18.1073 17.1499L6.83594 5.87856L19.9859 4L18.1073 17.1499Z" stroke-width="3" stroke="#444444"/>
 </g>
 </svg>
