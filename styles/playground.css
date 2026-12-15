@@ -3,8 +3,8 @@
 }
 
 .playground-vr-sequence {
-  height: 405vh;
-  height: 405svh;
+  height: 352.4vh;
+  height: 352.4svh;
 }
 
 .playground-vr-stage {
@@ -58,10 +58,9 @@
   position: relative;
   width: 100%;
   height: 100%;
-  transform-origin: 43% 56%;
+  transform-origin: var(--vr-focus-x, 43%) var(--vr-focus-y, 56%);
   transform: translate3d(var(--vr-x, 0px), var(--vr-y, 0px), 0)
-    perspective(1000px) scale(var(--vr-zoom, .92))
-    rotateY(var(--vr-yaw, -20deg)) rotateZ(var(--vr-tilt, -6deg));
+    scale(var(--vr-zoom, .92)) rotate(var(--vr-tilt, -6deg));
 }
 
 .playground-vr-headset img {
@@ -69,11 +68,32 @@
   height: auto;
 }
 
+.playground-vr-turn {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  visibility: hidden;
+}
+
+.playground-vr-headset[data-turn-ready] img {
+  visibility: hidden;
+}
+
+.playground-vr-headset[data-turn-ready] .playground-vr-turn {
+  visibility: visible;
+}
+
 .playground-vr-headset::after {
   content: '';
   position: absolute;
-  inset: 33% 25% 21% 11%;
-  background: radial-gradient(ellipse, #000 42%, transparent 72%);
+  inset: 0;
+  background: radial-gradient(
+    ellipse 30% 22% at var(--vr-focus-x, 43%) var(--vr-focus-y, 56%),
+    #000 42%,
+    transparent 72%
+  );
   opacity: var(--vr-glass, 0);
 }
 

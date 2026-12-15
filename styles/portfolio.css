@@ -2427,3 +2427,27 @@ button[hidden],
   letter-spacing: 0.018em;
   text-transform: uppercase;
 }
+body[data-page="home"] {
+  --section-gap: calc(var(--space) + 70px);
+}
+
+body[data-page="home"] #main > .section {
+  padding-block-start: var(--section-gap);
+}
+
+body[data-page="home"] #main > .play-area,
+body[data-page="home"] #main + #contact {
+  margin-block-start: var(--section-gap);
+}
+body[data-page="home"] #main > #playground,
+body[data-page="home"] #main:has(> #playground:last-child) + #contact {
+  margin-block-start: 24px;
+}
+@media (max-width: 760px) {
+  body[data-page="home"] .section-head h2 {
+    line-height: 1.40;
+  }
+}
+#process .process-path {
+  row-gap: 70px;
+}
