@@ -276,7 +276,10 @@ function setupPlayground() {
     }
     lastRenderTime = timestamp;
 
-    const progress = shownProgress;
+    const galleryStart = 0.41;
+    const galleryTrim = (0.755 - galleryStart) / 2;
+    const scroll = shownProgress * (1 - galleryTrim);
+    const progress = scroll + clamp(scroll - galleryStart, 0, galleryTrim);
     const turn = ease(progress, 0.02, 0.23) * (1 - ease(progress, 0.89, 0.99));
     const portal = ease(progress, 0.23, 0.39) * (1 - ease(progress, 0.76, 0.89));
     const base = (0.92 + 0.19 * turn) * 1.40;
