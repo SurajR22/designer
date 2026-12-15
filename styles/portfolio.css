@@ -2451,3 +2451,9 @@ body[data-page="home"] #main:has(> #playground:last-child) + #contact {
 #process .process-path {
   row-gap: 70px;
 }
+#hero .hero-meta {
+  font-size: clamp(0.84rem, 1.2vw, 1.2rem);
+}
+#hero .hero-meta > span:last-child {
+  color: #737b86;
+}
