@@ -316,7 +316,42 @@ window.PORTFOLIO = {
       {
         title: 'PawScout · Milo’s home',
         alt: 'PawScout mobile dashboard for Milo',
+        video: 'assets/videos/parkly.mp4',
+        images: ['assets/images/screens/pawscout-home.webp'],
+        switchSeconds: 4,
+      },
+      {
+        title: 'PawScout · Milo’s home',
+        alt: 'PawScout mobile dashboard for Milo',
         video: '',
+        images: ['assets/images/screens/pawscout-home.webp'],
+        switchSeconds: 4,
+      },
+      {
+        title: 'PawScout · Milo’s home',
+        alt: 'PawScout mobile dashboard for Milo',
+        video: 'assets/videos/cms.mp4',
+        images: ['assets/images/screens/pawscout-home.webp'],
+        switchSeconds: 4,
+      },
+      {
+        title: 'PawScout · Milo’s home',
+        alt: 'PawScout mobile dashboard for Milo',
+        video: 'assets/videos/hotstar.mp4',
+        images: [''],
+        switchSeconds: 4,
+      },
+      {
+        title: 'PawScout · Milo’s home',
+        alt: 'PawScout mobile dashboard for Milo',
+        video: 'assets/videos/cms.mp4',
+        images: ['assets/images/screens/pawscout-home.webp'],
+        switchSeconds: 4,
+      },
+      {
+        title: 'PawScout · Milo’s home',
+        alt: 'PawScout mobile dashboard for Milo',
+        video: 'assets/videos/parkly.mp4',
         images: ['assets/images/screens/pawscout-home.webp'],
         switchSeconds: 4,
       },
@@ -497,7 +532,15 @@ window.PORTFOLIO = {
     italic: 'just curiosity.',
     intro:
       'Experiments, side quests, and ideas that never found a client. Made mostly for the fun of making them.',
-    headset: 'assets/images/playground/vr-headset.webp',
+    headset: 'assets/images/playground/vr-headset-turn-front.webp',
+    headsetTurn: {
+      image: 'assets/images/playground/vr-headset-turn.webp',
+      columns: 4,
+      rows: 4,
+      frames: 16,
+      focusX: 0.5,
+      focusY: 0.535,
+    },
     // Visor speed in pixels per second. 60 is slower, 120 is faster, and 0 turns autoplay off.
     marqueeSpeed: 90,
     items: [

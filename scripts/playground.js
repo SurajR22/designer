@@ -8,10 +8,17 @@ function setupPlayground() {
   const sequence = section.querySelector('.playground-vr-sequence');
   const stage = section.querySelector('.playground-vr-stage');
   const product = section.querySelector('.playground-vr-product');
+  const headset = product.querySelector('.playground-vr-headset');
   const visor = section.querySelector('.playground-vr-visor');
   const strip = section.querySelector('.playground-vr-art');
   const stripContext = strip.getContext('2d', { alpha: false });
   if (!stripContext) return;
+
+  const turnConfig = group.headsetTurn;
+  const focusX = Number.isFinite(turnConfig?.focusX) ? clamp(turnConfig.focusX, 0, 1) : 0.43;
+  const focusY = Number.isFinite(turnConfig?.focusY) ? clamp(turnConfig.focusY, 0, 1) : 0.56;
+  headset.style.setProperty('--vr-focus-x', focusX * 100 + '%');
+  headset.style.setProperty('--vr-focus-y', focusY * 100 + '%');
 
   const speed = Number.isFinite(group.marqueeSpeed) ? Math.max(0, group.marqueeSpeed) : 90;
   if (!speed) {
@@ -35,6 +42,10 @@ function setupPlayground() {
   let inView = false;
   let dirty = false;
   let paused = false;
+  let shownProgress = null;
+  let lastRenderTime = 0;
+  let headsetFrames;
+  let shownFrame = -1;
 
   const wrap = (value, length) => ((value % length) + length) % length;
 
@@ -207,13 +218,68 @@ function setupPlayground() {
     }
   });
 
-  function render() {
+  function paintHeadset(turn) {
+    if (!headsetFrames) return;
+    const { context, image, columns, frames, width, height } = headsetFrames;
+    const frame = Math.round(turn * (frames - 1));
+    if (frame === shownFrame) return;
+    if (frame === 0) {
+      headset.removeAttribute('data-turn-ready');
+      shownFrame = 0;
+      return;
+    }
+    context.clearRect(0, 0, width, height);
+    context.drawImage(
+      image,
+      (frame % columns) * width, Math.floor(frame / columns) * height, width, height,
+      0, 0, width, height,
+    );
+
+    if (shownFrame <= 0) headset.setAttribute('data-turn-ready', '');
+    shownFrame = frame;
+  }
+
+  function loadHeadsetTurn() {
+    const { image: source, columns, rows, frames } = turnConfig || {};
+    const validGrid = [columns, rows, frames].every((value) => Number.isSafeInteger(value) && value > 0);
+    if (!clean(source) || !validGrid || frames > columns * rows) return;
+
+    const image = picture(source, '', true);
+    image.decode().then(() => {
+      const width = image.naturalWidth / columns;
+      const height = image.naturalHeight / rows;
+      if (!Number.isInteger(width) || !Number.isInteger(height) || !width || !height) return;
+      const canvas = element('canvas', 'playground-vr-turn');
+      canvas.width = width;
+      canvas.height = height;
+      const context = canvas.getContext('2d');
+      if (!context) return;
+
+      headsetFrames = { context, image, columns, frames, width, height };
+      headset.append(canvas);
+      scheduleRender();
+    }).catch(() => {});
+  }
+
+  function render(timestamp) {
     scrollFrame = null;
     const still = reducedMotion.matches;
-    const progress = still ? 0 : clamp(-sequence.getBoundingClientRect().top / travel, 0, 1);
-    const turn = ease(progress, 0.02, 0.23) * (1 - ease(progress, 0.79, 0.99));
-    const portal = ease(progress, 0.21, 0.39) * (1 - ease(progress, 0.79, 0.98));
-    const base = 0.92 + 0.19 * turn;
+    const targetProgress = still ? 0 : clamp(-sequence.getBoundingClientRect().top / travel, 0, 1);
+    const gap = targetProgress - (shownProgress ?? targetProgress);
+    const elapsed = clamp(timestamp - lastRenderTime, 0, 32);
+    if (still || Math.abs(gap) < 0.0004 || Math.abs(gap) > 0.5) {
+      shownProgress = targetProgress;
+    } else {
+      const limit = elapsed * 0.0006;
+      const advance = gap * (1 - Math.exp(-elapsed / 54));
+      shownProgress += clamp(advance, -limit, limit);
+    }
+    lastRenderTime = timestamp;
+
+    const progress = shownProgress;
+    const turn = ease(progress, 0.02, 0.23) * (1 - ease(progress, 0.89, 0.99));
+    const portal = ease(progress, 0.23, 0.39) * (1 - ease(progress, 0.76, 0.89));
+    const base = (0.92 + 0.19 * turn) * 1.40;
     const zoom = base * Math.pow(fillScale / base, portal);
     const enteringCopy = 1 - ease(progress, 0.08, 0.22);
     const darkness = still ? 1 : ease(progress, 0.365, 0.41) * (1 - ease(progress, 0.755, 0.79));
@@ -223,7 +289,6 @@ function setupPlayground() {
 
     stage.style.setProperty('--vr-x', moveX * turn + 'px');
     stage.style.setProperty('--vr-y', moveY * turn + 'px');
-    stage.style.setProperty('--vr-yaw', -20 * (1 - turn) + 'deg');
     stage.style.setProperty('--vr-tilt', -6 * (1 - turn) + 'deg');
     stage.style.setProperty('--vr-zoom', zoom);
     stage.style.setProperty('--vr-glass', ease(portal, 0.15, 0.8));
@@ -233,12 +298,14 @@ function setupPlayground() {
     stage.toggleAttribute('data-immersive', visible);
     visor.inert = !inside;
     visor.toggleAttribute('data-open', inside);
+    paintHeadset(turn);
 
     if (visible !== inView) {
       inView = visible;
       if (!visible) releaseDrag();
       requestPaint();
     }
+    if (shownProgress !== targetProgress) scheduleRender();
   }
 
   function scheduleRender() {
@@ -251,8 +318,8 @@ function setupPlayground() {
     const stageBounds = stage.getBoundingClientRect();
     const productBounds = product.getBoundingClientRect();
     travel = Math.max(1, sequence.offsetHeight - stageHeight);
-    moveX = stageWidth * 0.5 - (productBounds.left - stageBounds.left + productBounds.width * 0.43);
-    moveY = stageHeight * 0.55 - (productBounds.top - stageBounds.top + productBounds.height * 0.56);
+    moveX = stageWidth * 0.5 - (productBounds.left - stageBounds.left + productBounds.width * focusX);
+    moveY = stageHeight * 0.55 - (productBounds.top - stageBounds.top + productBounds.height * focusY);
     fillScale = 1.25 * Math.max(
       stageWidth / Math.max(1, productBounds.width * 0.48),
       stageHeight / Math.max(1, productBounds.height * 0.34),
@@ -261,7 +328,8 @@ function setupPlayground() {
     scheduleRender();
   }
 
-  function loadArtwork() {
+  function loadPlayground() {
+    loadHeadsetTurn();
     const paths = list(group.items).map((item) => clean(item.image)).filter(Boolean);
     const artwork = new Map([...new Set(paths)].map((path) => [path, picture(path, '', true)]));
     Promise.allSettled([...artwork.values()].map((image) => image.decode())).then(() => {
@@ -274,11 +342,11 @@ function setupPlayground() {
     const observer = new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting) return;
       observer.disconnect();
-      loadArtwork();
+      loadPlayground();
     }, { rootMargin: '600px 0px' });
     observer.observe(sequence);
   } else {
-    loadArtwork();
+    loadPlayground();
   }
 
   addEventListener('scroll', scheduleRender, { passive: true });
