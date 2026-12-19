@@ -17,12 +17,13 @@
     <div class="runner-hud">
       <span>SCORE<b>00000</b></span>
       <span>BEST<b>00000</b></span>
-    </div>`;
+    </div>
+`;
 
   const canvas = game.querySelector('canvas');
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
-  const button = game.querySelector('button');
+  const button = game.querySelector('.runner-input');
   const prompt = game.querySelector('.runner-prompt');
   const [title, hint] = prompt.children;
   const [scoreLabel, bestLabel] = game.querySelectorAll('.runner-hud b');
@@ -61,10 +62,10 @@
     [623, 285, 130, 127], // Illustrator
     [165, 278, 142, 144], // VS Code
   ];
-  const groups = [[0], [1], [2], [3, 4], [5], [6]];
+  const toolIds = tools.map((_, index) => index);
+  const previewGroups = [[0], [1], [2], [3, 4], [5], [6]];
   const clouds = [[24, 45, 532, 292], [624, 103, 454, 181],
     [1087, 440, 438, 210], [1096, 77, 420, 250]];
-  const sun = [104, 92, 1046, 1072];
   const hillLayers = [
     {
       color: '#ebeaff', step: 14, speed: 0.13,
@@ -97,7 +98,8 @@
   let art, loading = false, spaceInView = false;
   let width, height, playerX, playerHeight, toolHeight, speed, sky;
   let state, distance = 0, lift = 0, velocity = 0;
-  let nextX = 0, groupIndex = 0, frame = 0, last = 0, best = 0;
+  let nextX = 0, frame = 0, last = 0, best = 0;
+  let previousGroup = [], singlesBeforeStack = 0;
   let hit = null;
 
   try {
@@ -121,9 +123,49 @@
       Math.round(bottom - h), Math.round(w), Math.round(h));
   }
 
+  function stampSprite(image, x, bottom, h) {
+    stamp(image, [0, 0, image.naturalWidth, image.naturalHeight], x, bottom, h);
+  }
+
+  function stackInterval() {
+    return 2 + Math.floor(Math.random() * 2);
+  }
+
+  function nextObstacleGroup() {
+    const choices = toolIds.filter((tool) => !previousGroup.includes(tool));
+    const firstIndex = Math.floor(Math.random() * choices.length);
+    const group = choices.splice(firstIndex, 1);
+    if (singlesBeforeStack === 0) {
+      group.push(choices[Math.floor(Math.random() * choices.length)]);
+      singlesBeforeStack = stackInterval();
+    } else {
+      singlesBeforeStack -= 1;
+    }
+    previousGroup = group;
+    return group;
+  }
+
   function drawTools(group, x, ground) {
     group.forEach((tool, i) =>
-      stamp(art[1], tools[tool], x, ground - i * (toolHeight + 4), toolHeight));
+      stamp(art.tools, tools[tool], x, ground - i * (toolHeight + 4), toolHeight));
+  }
+
+  function drawSun() {
+    const compact = width <= 640;
+    const diameter = Math.min(45, Math.max(27, width * 0.085));
+    const x = width * 0.69;
+    const y = height * (compact ? 0.48 : 0.45) - diameter / 2;
+    const glow = diameter * 0.8;
+    const halo = ctx.createRadialGradient(x, y, diameter * 0.21, x, y, glow);
+    halo.addColorStop(0, 'rgba(255, 196, 83, 0.2)');
+    halo.addColorStop(0.55, 'rgba(255, 177, 96, 0.06)');
+    halo.addColorStop(1, 'rgba(255, 177, 96, 0)');
+    ctx.save();
+    ctx.fillStyle = halo;
+    ctx.fillRect(x - glow, y - glow, glow * 2, glow * 2);
+    ctx.globalAlpha = 0.76;
+    stampSprite(art.sun, x, y + diameter / 2, diameter);
+    ctx.restore();
   }
 
   function drawHills(ground) {
@@ -151,11 +193,11 @@
 
     ctx.save();
     if (reduceMotion.matches) {
-      stamp(art[0], poses[2], playerX, ground, playerHeight * 0.75);
+      stamp(art.runner, poses[2], playerX, ground, playerHeight * 0.75);
     } else {
       ctx.translate(x, ground - h / 2 - hop - hit.lift * (1 - progress) - 3 * recoil);
       ctx.rotate(-0.38 * recoil + 0.18 * settle);
-      stamp(art[0], poses[2], 0, h / 2, h);
+      stamp(art.runner, poses[2], 0, h / 2, h);
     }
     ctx.restore();
 
@@ -173,6 +215,312 @@
     ctx.restore();
   }
 
+  const rewardConfig = {
+    firstShakeDelay: 3.5,
+    shakePoints: 10,
+    shakesForBike: 3,
+    boostSeconds: 15,
+    boostMultiplier: 1.25,
+    wheeliePoints: 5,
+  };
+  const wheelieDuration = 0.5;
+  const wheelieWindow = 34;
+  const bikeRetryDelay = 3;
+  // Rim centers, radii, and foreground frame masks in sprite coordinates.
+  const riderWheels = [
+    [39, 141, 25, [[51, 112], [60, 115], [50, 131], [68, 136], [72, 156], [39, 145], [35, 139]]],
+    [189, 141, 26, [[170, 112], [177, 110], [192, 139], [194, 144], [185, 147], [180, 136]]],
+  ];
+  const pickupRange = 20;
+  const shakeHeight = 39;
+  const pointsDuration = 1.05;
+  const bikeHud = document.createElement('span');
+  bikeHud.className = 'runner-bike-hud';
+  bikeHud.hidden = true;
+  const bikeLabel = document.createElement('b');
+  bikeHud.append(bikeLabel);
+  game.querySelector('.runner-hud').append(bikeHud);
+
+  let runTime, bonusPoints, shakes, shakeX, lastShakeX;
+  let boostLeft, wheelieLeft, wheelieX, wheelieAfterX;
+  let bikeOffer, nextOfferAt;
+  let pointsPopup = null;
+
+  function resetRewards() {
+    runTime = bonusPoints = shakes = nextOfferAt = 0;
+    shakeX = bikeOffer = null;
+    stopRide();
+    pointsPopup = null;
+    lastShakeX = -Infinity;
+  }
+
+  function stopRide() {
+    boostLeft = wheelieLeft = 0;
+    wheelieX = wheelieAfterX = null;
+  }
+
+  function awardPoints(points, kind) {
+    bonusPoints += points;
+    pointsPopup = { points, kind, lift, elapsed: 0 };
+  }
+
+  function currentScore() {
+    return Math.floor(distance / 24) + bonusPoints;
+  }
+
+  function shakeBottom() {
+    return Math.max(85, playerHeight + 6);
+  }
+
+  function startRide() {
+    velocity = lift = 0;
+    bikeOffer = null;
+    shakes = 0;
+    boostLeft = rewardConfig.boostSeconds;
+    wheelieAfterX = distance + playerX + speed * 1.5;
+    button.focus({ preventScroll: true });
+    draw();
+  }
+
+  function advanceRewards(dt) {
+    runTime += dt;
+    if (pointsPopup) {
+      pointsPopup.elapsed += dt;
+      if (pointsPopup.elapsed >= pointsDuration) pointsPopup = null;
+    }
+
+    const runnerX = distance + playerX;
+    if (boostLeft > 0) {
+      boostLeft = Math.max(0, boostLeft - dt);
+      wheelieLeft = Math.max(0, wheelieLeft - dt);
+      if (!boostLeft) {
+        stopRide();
+      } else if (wheelieAfterX !== null) {
+        const earliest = Math.max(wheelieAfterX, runnerX + speed * 0.72);
+        const gap = obstacles.find(({ x, spacing }) => x + spacing / 2 >= earliest);
+        if (gap) {
+          wheelieX = gap.x + gap.spacing / 2;
+          wheelieAfterX = null;
+        }
+      } else if (wheelieX !== null && runnerX > wheelieX + wheelieWindow) {
+        wheelieX = null;
+      }
+      return;
+    }
+
+    if (shakes >= rewardConfig.shakesForBike) {
+      // Keep the bike at a fixed road coordinate and reserve a clear landing zone.
+      if (!bikeOffer && runTime >= nextOfferAt) {
+        bikeOffer = { x: nextX };
+        nextX += speed * 1.6;
+      }
+      if (bikeOffer) {
+        const gap = bikeOffer.x - runnerX;
+        const reach = riderWidth() * 0.28;
+        const seat = riderWidth() * art.bike.naturalHeight / art.bike.naturalWidth;
+        if (Math.abs(gap) <= reach && lift <= seat) {
+          startRide();
+        } else if (gap < -playerX - riderWidth()) {
+          bikeOffer = null;
+          nextOfferAt = runTime + bikeRetryDelay;
+        }
+      }
+      return;
+    }
+
+    if (shakeX === null) {
+      const firstShake = lastShakeX === -Infinity;
+      if (firstShake && runTime < rewardConfig.firstShakeDelay) return;
+      const lead = width - playerX + 24;
+      const earliest = Math.max(runnerX + lead, lastShakeX + speed * 0.8);
+      const target = obstacles.find(({ x, group }) =>
+        x >= earliest && (firstShake || group.length === 1));
+      if (target) shakeX = lastShakeX = target.x;
+      return;
+    }
+
+    const gap = shakeX - runnerX;
+    if (gap < -pickupRange) {
+      shakeX = null;
+      return;
+    }
+    if (gap > pickupRange) return;
+
+    const jumpHeight = playerHeight * poses[2][3] / poses[0][3];
+    if (lift < toolHeight || lift + jumpHeight < shakeBottom()) return;
+    shakes += 1;
+    shakeX = null;
+    awardPoints(rewardConfig.shakePoints, 'shake');
+  }
+
+  function wheelieInReach() {
+    return !lift && !velocity && boostLeft > 0 && wheelieX !== null &&
+      Math.abs(wheelieX - distance - playerX) <= wheelieWindow;
+  }
+
+  function drawRewards(ground) {
+    if (shakeX !== null) {
+      const x = Math.round(shakeX - distance);
+      const bob = reduceMotion.matches ? 0 : Math.round(Math.sin(distance / 25) * 3);
+      const bottom = ground - shakeBottom() + bob;
+      stampSprite(art.shake, x, bottom, shakeHeight);
+      ctx.fillStyle = '#ffbc42';
+      ctx.fillRect(x - 15, bottom - 28, 3, 3);
+      ctx.fillRect(x + 13, bottom - 17, 3, 3);
+    }
+
+    if (wheelieX === null) return;
+    const x = Math.round(wheelieX - distance);
+    if (x < -48 || x > width + 48) return;
+    ctx.save();
+    const inReach = wheelieInReach();
+    ctx.fillStyle = inReach ? '#217351' : '#5752ba';
+    ctx.fillRect(x - 3, ground - 17, 6, 13);
+    ctx.fillRect(x - 7, ground - 19, 14, 4);
+    ctx.fillRect(x - 5, ground - 22, 10, 3);
+    ctx.fillRect(x - 2, ground - 25, 4, 3);
+    ctx.textAlign = 'center';
+    ctx.font = 'bold 10px monospace';
+    ctx.fillText(inReach ? 'SPACE / TAP' : 'WHEELIE', Math.max(33, x), ground - 31);
+    ctx.restore();
+  }
+
+  function drawPointsPopup(ground) {
+    if (!pointsPopup) return;
+    const progress = pointsPopup.elapsed / pointsDuration;
+    const rise = reduceMotion.matches ? 0 : Math.round(22 * (1 - (1 - progress) ** 2));
+    const y = Math.round(ground - playerHeight * 0.77 - pointsPopup.lift - 10 - rise);
+    ctx.save();
+    ctx.globalAlpha = 1 - Math.max(0, (progress - 0.58) / 0.42);
+    if (pointsPopup.kind === 'shake') {
+      const x = Math.max(84, Math.min(width - 84, playerX + 24));
+      const top = Math.max(48, y - 23);
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#603812';
+      ctx.font = '8px "Press Start 2P", monospace';
+      ctx.fillText('BISCOFF MILKSHAKE!', x, top, 154);
+      ctx.font = '13px "Press Start 2P", monospace';
+      ctx.fillText(`+${pointsPopup.points}`, x, top + 20);
+    } else {
+      const saved = pointsPopup.kind === 'bike-save';
+      const x = Math.round(Math.max(saved ? 72 : 22, Math.min(width - 22, playerX + 21)));
+      const label = saved ? 'BIKE SAVED YOU' : `+${pointsPopup.points}`;
+      ctx.font = saved ? '8px "Press Start 2P", monospace' : 'bold 16px monospace';
+      ctx.textAlign = 'center';
+      ctx.lineJoin = 'round';
+      ctx.lineWidth = 4;
+      ctx.strokeStyle = '#fff5db';
+      ctx.fillStyle = saved ? '#236347' : '#875017';
+      ctx.strokeText(label, x, y);
+      ctx.fillText(label, x, y);
+    }
+    ctx.restore();
+  }
+
+  function drawSpinningWheel(sprite, [x, y, radius, mask], scale) {
+    const turn = Math.PI * 2;
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate((distance / (radius * scale * 1.22)) % turn);
+    ctx.beginPath();
+    ctx.arc(0, 0, radius, 0, turn);
+    ctx.fillStyle = '#201b2c';
+    ctx.fill();
+    ctx.beginPath();
+    for (let i = 0; i < 7; i += 1) {
+      const angle = i * turn / 7;
+      ctx.moveTo(Math.cos(angle) * radius * 0.24, Math.sin(angle) * radius * 0.24);
+      ctx.lineTo(Math.cos(angle) * radius * 0.84, Math.sin(angle) * radius * 0.84);
+    }
+    ctx.strokeStyle = '#bcb6ca';
+    ctx.lineWidth = radius * 0.14;
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(0, 0, radius * 0.43, 0, turn);
+    ctx.strokeStyle = '#928ca1';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(0, 0, radius * 0.9, 0.38, 1.36);
+    ctx.strokeStyle = '#b8df39';
+    ctx.stroke();
+    ctx.restore();
+
+    // Keep the fork, suspension, and exhaust in front of the rotating rim.
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(...mask[0]);
+    for (const point of mask.slice(1)) ctx.lineTo(...point);
+    ctx.closePath();
+    ctx.clip();
+    ctx.drawImage(sprite, 0, 0);
+    ctx.restore();
+  }
+
+  function drawBikeSprite(sprite, wheels, x, bottom, w, angle = 0) {
+    const scale = w / sprite.naturalWidth;
+    const rearWheel = wheels?.[0][0] ?? 0;
+    ctx.save();
+    ctx.translate(Math.round(x - w / 2 + rearWheel * scale), Math.round(bottom));
+    if (angle) ctx.rotate(angle);
+    ctx.scale(scale, scale);
+    ctx.translate(-rearWheel, -sprite.naturalHeight);
+    ctx.drawImage(sprite, 0, 0);
+    if (sprite === art.rider && boostLeft > 0 && !reduceMotion.matches) {
+      for (const wheel of wheels) drawSpinningWheel(sprite, wheel, scale);
+    }
+    ctx.restore();
+  }
+
+  function drawOfferedBike(ground) {
+    if (!bikeOffer) return;
+    const x = bikeOffer.x - distance;
+    const w = riderWidth();
+    if (x + w / 2 < 0 || x - w / 2 > width) return;
+    drawBikeSprite(art.bike, null, x, ground, w);
+
+    // A lightweight reward cue, anchored above the parked bike.
+    const bikeHeight = w * art.bike.naturalHeight / art.bike.naturalWidth;
+    const bounce = reduceMotion.matches ? 0 : 3 * Math.sin(runTime * 6);
+    const y = Math.max(27, ground - bikeHeight - 12 + bounce);
+    ctx.save();
+    ctx.textAlign = 'center';
+    ctx.font = '8px "Press Start 2P", monospace';
+    ctx.fillStyle = '#285d35';
+    ctx.fillText('RIDE ME!', x, y - 18);
+    ctx.fillStyle = '#45a85c';
+    ctx.shadowColor = '#72d98a';
+    ctx.shadowBlur = reduceMotion.matches ? 4 : 7 + 3 * Math.sin(runTime * 6);
+    ctx.fillRect(Math.round(x - 2), Math.round(y - 13), 4, 8);
+    ctx.fillRect(Math.round(x - 7), Math.round(y - 6), 14, 3);
+    ctx.fillRect(Math.round(x - 5), Math.round(y - 3), 10, 3);
+    ctx.fillRect(Math.round(x - 2), Math.round(y), 4, 3);
+    ctx.restore();
+  }
+
+  function riderWidth() {
+    return Math.round(Math.min(playerHeight * 1.25, playerX * 2 - 6));
+  }
+
+  function drawRider(ground) {
+    const angle = !reduceMotion.matches && wheelieLeft > 0
+      ? -0.34 * Math.sin(Math.PI * wheelieLeft / wheelieDuration)
+      : 0;
+    drawBikeSprite(art.rider, riderWheels, playerX, ground - lift, riderWidth(), angle);
+  }
+
+  function updateBikeHud() {
+    let value = `${shakes}/${rewardConfig.shakesForBike}`;
+    if (boostLeft > 0) {
+      value = `BOOST ${Math.ceil(boostLeft)}s`;
+    } else if (shakes >= rewardConfig.shakesForBike) {
+      value = 'READY';
+    }
+    if (bikeLabel.textContent !== value) bikeLabel.textContent = value;
+  }
+
+  resetRewards();
+
   function draw() {
     if (!width || !height) return;
     const ground = height - 16;
@@ -181,33 +529,35 @@
     ctx.fillRect(0, 0, width, height);
     drawHills(ground);
     if (art) {
-      ctx.globalAlpha = 0.8;
-      const compact = width <= 640;
-      stamp(art[3], sun, width * (compact ? 0.58 : 0.69),
-        height * (compact ? 0.52 : 0.45), Math.min(59, width * 0.11));
+      drawSun();
       ctx.globalAlpha = 0.57;
       const span = width + 96;
       clouds.forEach((cloud, i) => {
         const offset = distance * (0.12 + i * 0.02) % span;
         const x = ((width * (0.18 + i * 0.2) + 48 - offset + span) % span) - 48;
-        stamp(art[2], cloud, x, height * (i % 2 ? 0.52 : 0.44), i === 1 ? 25 : 34);
+        stamp(art.clouds, cloud, x, height * (i % 2 ? 0.52 : 0.44), i === 1 ? 25 : 34);
       });
       ctx.globalAlpha = 1;
+      drawOfferedBike(ground);
       if (preview) {
-        groups.forEach((group, i) => drawTools(group, width * previewX[i], ground));
+        previewGroups.forEach((group, i) => drawTools(group, width * previewX[i], ground));
       } else {
         obstacles.forEach(({ x, group }) => drawTools(group, x - distance, ground));
       }
+      drawRewards(ground);
       const pose = preview ? 0 : lift > 0 ? 2 : 1;
       const h = playerHeight * poses[pose][3] / poses[0][3];
       if (hit) {
         drawHit(ground);
-      } else if (pose === 1 && art[4]) {
+      } else if (boostLeft > 0) {
+        drawRider(ground);
+      } else if (pose === 1 && art.runCycle) {
         const stride = runCycle[Math.floor(distance / 25) % runCycle.length];
-        stamp(art[4], stride, playerX, ground, h);
+        stamp(art.runCycle, stride, playerX, ground, h);
       } else {
-        stamp(art[0], poses[pose], playerX, ground - (preview ? 0 : lift), h);
+        stamp(art.runner, poses[pose], playerX, ground - (preview ? 0 : lift), h);
       }
+      drawPointsPopup(ground);
     }
 
     ctx.fillStyle = '#f2f0fb';
@@ -221,7 +571,8 @@
       ctx.fillRect(x + 92, ground + 7, 11, 1);
     }
 
-    const score = Math.floor(distance / 24);
+    updateBikeHud();
+    const score = currentScore();
     const labels = [scoreLabel, bestLabel];
     [score, Math.max(score, best)].forEach((points, i) => {
       const value = String(points).padStart(5, '0');
@@ -249,29 +600,38 @@
   }
 
   function saveBest() {
-    const score = Math.floor(distance / 24);
+    const score = currentScore();
     if (score <= best) return;
     best = score;
     try { localStorage.setItem(bestKey, String(best)); } catch {}
   }
 
   function advance(dt) {
-    distance += speed * dt;
+    const multiplier = boostLeft > 0 ? rewardConfig.boostMultiplier : 1;
+    distance += speed * multiplier * dt;
     if (lift || velocity) {
       lift = Math.max(0, lift + velocity * dt - gravity * dt * dt / 2);
       velocity = lift > 0 ? velocity - gravity * dt : 0;
     }
     while (nextX < distance + width + 48) {
-      obstacles.push({ x: nextX, group: groups[groupIndex] });
-      groupIndex = (groupIndex + 1) % groups.length;
-      nextX += speed * (1.12 + Math.random() * 0.35);
+      const spacing = speed * (1.18 + Math.random() * 0.34);
+      obstacles.push({ x: nextX, group: nextObstacleGroup(), spacing });
+      nextX += spacing;
     }
     while (obstacles[0]?.x < distance - 48) obstacles.shift();
-    for (const { x, group } of obstacles) {
+    advanceRewards(dt);
+    for (const [index, { x, group }] of obstacles.entries()) {
       const hitWidth = toolHeight * 0.38 + playerHeight * 0.13;
       const hitHeight = group.length * (toolHeight + 4) - 9;
       if (Math.abs(x - distance - playerX) < hitWidth && lift < hitHeight) {
+        if (boostLeft > 0) {
+          stopRide();
+          obstacles.splice(index, 1);
+          pointsPopup = { kind: 'bike-save', lift, elapsed: 0 };
+          break;
+        }
         saveBest();
+        shakeX = bikeOffer = pointsPopup = null;
         hit = {
           elapsed: 0,
           x: (x - distance + playerX) / 2,
@@ -303,14 +663,24 @@
   function playOrJump() {
     if (!art || state === 'hit') return;
     if (state === 'running') {
-      if (!lift && !velocity) velocity = jumpSpeed;
+      if (lift || velocity) return;
+      if (wheelieInReach()) {
+        awardPoints(rewardConfig.wheeliePoints);
+        wheelieLeft = wheelieDuration;
+        wheelieX = null;
+      } else {
+        velocity = jumpSpeed;
+      }
       return;
     }
     if (state !== 'paused') {
-      distance = lift = groupIndex = 0;
+      distance = lift = 0;
       velocity = jumpSpeed;
       hit = null;
+      resetRewards();
       obstacles.length = 0;
+      previousGroup = [];
+      singlesBeforeStack = stackInterval();
       nextX = playerX + speed * 1.45;
     }
     setState('running');
@@ -336,7 +706,7 @@
       const image = new Image();
       image.onload = () => resolve(image);
       image.onerror = reject;
-      image.src = 'assets/images/footer-game-' + name + '.webp';
+      image.src = 'assets/images/game/footer-game-' + name + '.webp';
     });
   }
 
@@ -344,8 +714,9 @@
   document.addEventListener('keydown', (event) => {
     const focused = document.activeElement === button;
     if (event.key === 'Escape' && focused) pause();
-    if (event.code !== 'Space' || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
-    if (!art || (!focused && !(spaceInView && event.target === document.body))) return;
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    const inGame = focused || (spaceInView && event.target === document.body);
+    if (event.code !== 'Space' || !art || !inGame) return;
     event.preventDefault();
     if (event.repeat) return;
     if (!focused) button.focus({ preventScroll: true });
@@ -362,17 +733,20 @@
     }
     if (loading) return;
     loading = true;
-    const images = ['runner', 'tools', 'clouds', 'sun'].map(loadImage);
+    const images = ['runner', 'tools', 'clouds', 'sun', 'shake', 'bike', 'rider'].map(loadImage);
     images.push(loadImage('run-cycle').catch(() => null));
     Promise.all(images)
-      .then((images) => {
-        art = images;
+      .then(([runner, tools, clouds, sun, shake, bike, rider, runCycle]) => {
+        art = { runner, tools, clouds, sun, shake, bike, rider, runCycle };
+        bike.alt = '';
+        bikeHud.prepend(bike);
+        bikeHud.hidden = false;
         button.disabled = false;
         draw();
       })
       .catch(() => {
         title.textContent = 'GAME IMAGES MISSING';
-        hint.textContent = 'CHECK THE GAME IMAGE FILES';
+        hint.textContent = 'EXTRACT THE FULL PORTFOLIO ZIP';
       });
   }, { threshold: [0, 0.5] }).observe(game);
   setState('ready');

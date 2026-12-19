@@ -84,8 +84,7 @@
 
 .footer-runner .runner-input:focus-visible .runner-prompt small,
 .footer-runner[data-state="running"] .runner-input:focus-visible + .runner-hud span:first-child {
-  text-decoration: underline;
-  text-underline-offset: 4px;
+  color: #5752ba;
 }
 
 #depth.depth-over-game {
@@ -101,5 +100,87 @@
 @media print {
   .footer-runner {
     display: none;
+  }
+}
+
+.footer-runner .runner-bike-hud {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #246848;
+  white-space: nowrap;
+}
+
+.footer-runner .runner-bike-hud[hidden] {
+  display: none;
+}
+
+.footer-runner .runner-bike-hud img {
+  width: 24px;
+  height: auto;
+  image-rendering: pixelated;
+}
+
+.footer-runner .runner-bike-hud b {
+  margin: 0;
+}
+
+.footer-runner .runner-ride {
+  position: absolute;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 0 13px;
+  border: 0;
+  border-radius: 4px;
+  background: #21593f;
+  color: #fff6e4;
+  font: inherit;
+  font-size: 9px;
+  transform: translate(-50%, -100%);
+  touch-action: manipulation;
+  cursor: pointer;
+}
+
+.footer-runner .runner-ride[hidden] {
+  display: none;
+}
+
+.footer-runner .runner-ride::after {
+  position: absolute;
+  bottom: -4px;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  background: inherit;
+  transform: translateX(-50%) rotate(45deg);
+  content: '';
+}
+
+.footer-runner .runner-ride:hover {
+  background: #184832;
+}
+
+.footer-runner .runner-ride:focus-visible {
+  outline: 2px solid #21593f;
+  outline-offset: 3px;
+}
+
+.footer-runner .runner-ride kbd {
+  display: none;
+  padding: 4px;
+  border: 1px solid #9ebc9e;
+  border-radius: 2px;
+  font: inherit;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .footer-runner .runner-ride kbd {
+    display: block;
   }
 }

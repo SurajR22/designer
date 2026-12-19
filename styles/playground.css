@@ -228,3 +228,8 @@
     transition: none;
   }
 }
+.playground-vr-visor::before,
+.playground-vr-visor::after {
+  content: none;
+  display: none;
+}

@@ -2457,3 +2457,46 @@ body[data-page="home"] #main:has(> #playground:last-child) + #contact {
 #hero .hero-meta > span:last-child {
   color: #737b86;
 }
+.section-reveal:not(.is-revealed) {
+  opacity: 0;
+  filter: blur(4px);
+  translate: 0 var(--reveal-rise, 20px);
+}
+
+.section-reveal.is-revealed {
+  animation: section-enter 700ms cubic-bezier(.22, 1, .36, 1)
+    var(--reveal-delay, 0ms) backwards;
+}
+
+.section-reveal.reveal-instant {
+  animation: none;
+}
+
+@keyframes section-enter {
+  from {
+    opacity: 0;
+    filter: blur(4px);
+    translate: 0 var(--reveal-rise, 20px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    translate: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .section-reveal {
+    --reveal-rise: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce), print {
+  .section-reveal:not(.is-revealed),
+  .section-reveal.is-revealed {
+    opacity: 1;
+    filter: none;
+    translate: none;
+    animation: none;
+  }
+}

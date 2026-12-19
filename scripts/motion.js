@@ -23,7 +23,7 @@ function setupWheelInertia() {
     target = clamp(target, 0, document.documentElement.scrollHeight - innerHeight);
     const difference = target - position;
     position =
-      Math.abs(difference) < 0.65 ? target : position + difference * (1 - Math.exp(-dt / 82));
+      Math.abs(difference) < 0.65 ? target : position + difference * (1 - Math.exp(-dt / 150));
     window.scrollTo({ top: position, behavior: 'instant' });
     lastWritten = scrollY;
     if (position === target) stop();
@@ -84,23 +84,80 @@ function setupWheelInertia() {
   window.addEventListener('resize', stop);
   reducedMotion.addEventListener('change', stop);
 }
-// Content is visible immediately. Reveals only enhance elements as they approach the viewport.
-const revealObserver =
-  'IntersectionObserver' in window
-    ? new IntersectionObserver(
-        (entries) => {
-          for (const entry of entries) {
-            if (!entry.isIntersecting) continue;
-            revealObserver.unobserve(entry.target);
-            if (!reducedMotion.matches) entry.target.classList.add('show');
-          }
-        },
-        { rootMargin: '0px 0px 105px' },
-      )
-    : null;
+const sectionRevealTargets = [
+  '.reveal', '.section-head .heading-copy', '.section-intro',
+  '.project-copy', '.project-art', '.job-columns', '.company > *', '.role',
+  '.process-stage', '.skills-row', '.switcher', '.showcase', '.cert-cta-row',
+  '.playground-vr-product', '.footer-copy > *', '.footer-links > *',
+  '.footer-runner', '.signature',
+].join(',');
+
+const preparedReveals = new WeakSet();
+
+const revealObserver = 'IntersectionObserver' in window
+  ? new IntersectionObserver((entries) => {
+      entries.forEach(({ target, isIntersecting }) => {
+        if (!isIntersecting) return;
+        target.classList.add('is-revealed');
+        revealObserver.unobserve(target);
+      });
+    }, { rootMargin: '0px 0px -48px 0px' })
+  : null;
+
 function observeReveals(root = document) {
-  root.querySelectorAll('.reveal:not(.show)').forEach((el) => revealObserver?.observe(el));
+  // Prevent nested reveals on headings and skill tags.
+  root.querySelectorAll('.section-head.reveal, .skill.reveal')
+    .forEach((el) => el.classList.remove('reveal', 'show'));
+
+  root.querySelectorAll(sectionRevealTargets).forEach((el) => {
+    if (el.closest('#hero, .archive-hero') || preparedReveals.has(el)) return;
+
+    preparedReveals.add(el);
+    el.classList.remove('reveal', 'show');
+
+    if (!revealObserver || reducedMotion.matches) return;
+
+    const index = Array.from(el.parentElement.children).indexOf(el);
+    el.style.setProperty('--reveal-delay', Math.min(index, 3) * 70 + 'ms');
+    el.classList.add('section-reveal');
+
+    if (el.getBoundingClientRect().bottom <= 0) {
+      el.classList.add('is-revealed', 'reveal-instant');
+    } else {
+      revealObserver.observe(el);
+    }
+  });
 }
+
+// Show focused content immediately for keyboard users.
+document.addEventListener('focusin', (event) => {
+  const el = event.target.closest('.section-reveal');
+  if (!el) return;
+  el.classList.add('is-revealed', 'reveal-instant');
+  revealObserver?.unobserve(el);
+});
+
+// Include the footer game and items added by screen-tab changes.
+document.addEventListener('DOMContentLoaded', () => {
+  observeReveals();
+
+  let queued = false;
+  const updates = new MutationObserver((records) => {
+    if (queued || !records.some((record) =>
+      Array.from(record.addedNodes).some((node) => node.nodeType === 1))) return;
+
+    queued = true;
+    requestAnimationFrame(() => {
+      queued = false;
+      observeReveals();
+    });
+  });
+
+  ['main', 'contact'].forEach((id) => {
+    const host = document.getElementById(id);
+    if (host) updates.observe(host, { childList: true, subtree: true });
+  });
+}, { once: true });
 function setupDepth() {
   const depth = byId('depth');
   depth.className = 'depth';

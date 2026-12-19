@@ -90,53 +90,150 @@ function setupPlayground() {
     strip.height = height;
     const exitBottom = cssHeight > cssWidth ? Math.max(14, top / scale - 52) : 14;
     visor.style.setProperty('--vr-exit-bottom', exitBottom + 'px');
+    prepareLens();
     requestPaint();
   }
 
-  function paintMarquee() {
-    if (!layout) return;
-    const { width, height, bow, top, cards, length, slice } = layout;
-    const bottom = height - top;
+// Medium visor lens. Soft images are built only when the layout changes.
+const vrLens = {
+  edge: 0.4,
+  stretch: 0.35,
+  curve: 0.045,
+  bend: 0.15,
+  blur: 1.25,
+};
+let lensProjection;
+let lensGeneration = 0;
+const lensImages = new Map();
 
-    stripContext.fillStyle = '#000';
-    stripContext.fillRect(0, 0, width, height);
+// Disable the old blur overlays without requiring a CSS-file replacement.
+const lensStyle = document.createElement('style');
+lensStyle.textContent = `
+  #playground .playground-vr-visor::before,
+  #playground .playground-vr-visor::after { content: none; display: none; }
+`;
+section.append(lensStyle);
 
-    // Keep the curve shallow through the center and bend toward each edge.
-    stripContext.save();
-    stripContext.beginPath();
-    stripContext.moveTo(0, top);
-    for (let x = slice; x < width; x += slice) {
-      stripContext.lineTo(x, top + bendAt(x, width, bow));
-    }
-    stripContext.lineTo(width, top);
-    stripContext.lineTo(width, bottom);
-    for (let x = width - slice; x > 0; x -= slice) {
-      stripContext.lineTo(x, bottom - bendAt(x, width, bow));
-    }
-    stripContext.lineTo(0, bottom);
-    stripContext.closePath();
-    stripContext.clip();
+function prepareLens() {
+  if (!layout || lensProjection?.layout === layout) return;
+  const { width, height, scale, top, bow, cards, length } = layout;
+  const band = Math.max(1, Math.round(height - 2 * (top + bow)));
+  const edge = Math.max(1, Math.round(width * clamp(vrLens.edge, 0.05, 0.45)));
+  const step = Math.max(2, Math.ceil(width / 240));
+  const edgeAt = (x) => clamp(
+    (Math.abs(x - width / 2) - (width / 2 - edge)) / edge, 0, 1,
+  );
+  const sourceX = (x) => x - Math.sign(x - width / 2) * edge *
+    clamp(vrLens.stretch, 0, 0.9) * edgeAt(x) ** 3 / 3;
+  const columns = [];
 
-    // Repeat the same strip with the same gap at the join.
-    for (let copy = -offset; copy < width; copy += length) {
-      for (const card of cards) {
-        const left = Math.round(copy + card.start);
-        const end = Math.min(width, left + card.width);
-        const samplesPerPixel = card.image.naturalWidth / card.width;
+  for (let x = 0; x < width;) {
+    const end = Math.min(width, x + step);
+    const middle = (x + end) / 2;
+    const p = edgeAt(middle);
+    const amount = p * p * (3 - 2 * p);
+    const across = Math.abs(middle / width * 2 - 1);
+    const h = band * (1 + 2 * vrLens.curve * across ** 4 + vrLens.bend * amount ** 2);
+    const left = sourceX(x);
+    const right = sourceX(end);
+    columns.push({ x, left, right, h, y: (height - h) / 2,
+      ratio: (end - x) / (right - left), soft: amount ** 2,
+      overlap: across > 0.65 ? 0.25 : 0 });
+    x = end;
+  }
+  lensProjection = { layout, columns, band };
 
-        for (let x = Math.max(0, left); x < end; x += slice) {
-          const sampleWidth = Math.min(slice, end - x);
-          const curve = bendAt(x + sampleWidth / 2, width, bow);
-          stripContext.drawImage(
-            card.image, (x - left) * samplesPerPixel, 0,
-            sampleWidth * samplesPerPixel, card.image.naturalHeight,
-            x, top + curve, sampleWidth, bottom - top - 2 * curve
-          );
+  const generation = ++lensGeneration;
+  for (const cached of lensImages.values()) cached.image?.close?.();
+  lensImages.clear();
+  if (vrLens.blur <= 0) return;
+
+  const unique = new Map(cards.map((card) => [card.image, card]));
+  const budget = Math.min(750000, 4000000 / unique.size);
+  const gap = length - cards[cards.length - 1].start - cards[cards.length - 1].width;
+
+  for (const card of unique.values()) {
+    const resolution = Math.min(1, 1 / scale,
+      Math.sqrt(budget / (card.width * band)), 2048 / card.width, 2048 / band);
+    const w = Math.max(1, Math.round(card.width * resolution));
+    const h = Math.max(1, Math.round(band * resolution));
+    const sigma = Math.max(0.1, Math.round(vrLens.blur * scale * resolution * 10) / 10);
+    const pad = Math.min(Math.ceil(sigma * 3) + 1,
+      Math.max(1, Math.floor(gap * resolution * 0.4)));
+    const surface = document.createElement('canvas');
+    surface.width = w + pad * 2;
+    surface.height = h + pad * 2;
+    const ctx = surface.getContext('2d', { alpha: false });
+    if (!ctx || !('filter' in ctx)) continue;
+    ctx.fillStyle = '#000';
+    ctx.fillRect(0, 0, surface.width, surface.height);
+    ctx.filter = `blur(${sigma}px)`;
+    ctx.drawImage(card.image, pad, pad, w, h);
+    ctx.filter = 'none';
+
+    const cached = { image: null, w, h, pad, sx: w / card.width, sy: h / band };
+    lensImages.set(card.image, cached);
+    cached.ready = Promise.resolve().then(() =>
+      typeof createImageBitmap === 'function' ? createImageBitmap(surface) : surface,
+    ).catch(() => surface).then((image) => {
+      if (generation !== lensGeneration) {
+        image.close?.();
+        return;
+      }
+      cached.image = image;
+      requestPaint();
+    });
+  }
+}
+
+function paintMarquee() {
+  if (!layout) return;
+  if (lensProjection?.layout !== layout) prepareLens();
+  const { width, height, cards, length } = layout;
+  const { columns, band } = lensProjection;
+  stripContext.save();
+  stripContext.filter = 'none';
+  stripContext.globalAlpha = 1;
+  stripContext.fillStyle = '#000';
+  stripContext.fillRect(0, 0, width, height);
+
+  for (let copy = -offset; copy < width; copy += length) {
+    for (const card of cards) {
+      const left = copy + card.start;
+      const cached = lensImages.get(card.image);
+      const padX = cached?.image ? cached.pad / cached.sx : 0;
+      if (left + card.width + padX <= 0 || left - padX >= width) continue;
+      const pixels = card.image.naturalWidth / card.width;
+
+      for (const column of columns) {
+        const start = Math.max(column.left, left);
+        const end = Math.min(column.right, left + card.width);
+        if (end > start) {
+          stripContext.drawImage(card.image,
+            (start - left) * pixels, 0,
+            (end - start) * pixels, card.image.naturalHeight,
+            column.x + (start - column.left) * column.ratio, column.y,
+            (end - start) * column.ratio + column.overlap, column.h);
         }
+
+        if (!cached?.image || column.soft < 0.002) continue;
+        const softStart = Math.max(column.left, left - padX);
+        const softEnd = Math.min(column.right, left + card.width + padX);
+        if (softEnd <= softStart) continue;
+        const padY = cached.pad / cached.sy / band * column.h;
+        stripContext.globalAlpha = column.soft;
+        stripContext.drawImage(cached.image,
+          (softStart - left) * cached.sx + cached.pad, 0,
+          (softEnd - softStart) * cached.sx, cached.h + cached.pad * 2,
+          column.x + (softStart - column.left) * column.ratio, column.y - padY,
+          (softEnd - softStart) * column.ratio + column.overlap, column.h + padY * 2);
+        stripContext.globalAlpha = 1;
       }
     }
-    stripContext.restore();
   }
+  stripContext.restore();
+}
+
 
   function autoMoves() {
     return speed > 0 && !paused && !drag && !reducedMotion.matches;
