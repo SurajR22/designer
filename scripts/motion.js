@@ -110,6 +110,13 @@ function observeReveals(root = document) {
     .forEach((el) => el.classList.remove('reveal', 'show'));
 
   root.querySelectorAll(sectionRevealTargets).forEach((el) => {
+    // Project cards are fully visible; their stack and media interactions run separately.
+    if (el.closest('.project-card')) {
+      revealObserver?.unobserve(el);
+      el.classList.remove('reveal', 'show', 'section-reveal', 'is-revealed', 'reveal-instant');
+      el.style.removeProperty('--reveal-delay');
+      return;
+    }
     if (el.closest('#hero, .archive-hero') || preparedReveals.has(el)) return;
 
     preparedReveals.add(el);

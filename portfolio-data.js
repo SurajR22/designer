@@ -39,10 +39,10 @@ window.PORTFOLIO = {
   // Tilt is in degrees. Adjust position to choose the crop, e.g. '50% 30%'.
   hero: {
     meta: ['Suraj Ramesh', 'UI/UX Designer', '3.5+ years', 'Chennai, India'],
-    lines: ['Designing smart interfaces making', 'complex platforms'],
-    accent: 'user friendly',
+    lines: ['I turn complex ideas into digital experiences that feel'],
+    accent: 'simple',
     accentReveal: {
-      phrases: ['user friendly', 'easy to use', 'intuitive'],
+      phrases: ['simple', 'seamless', 'intuitive'],
       startDelayMs: 0, // Wait before the first reveal.
       revealMs: 650,   // Time for all letters to settle.
       holdMs: 2400,    // Time to read each finished phrase.
@@ -50,7 +50,7 @@ window.PORTFOLIO = {
       loop: true,      // Set to false to finish on the last phrase.
     },
     introduction:
-      'Specializing in Learning Management Systems, e-learning ecosystems, and data-heavy dashboards. At White House Business Solutions, I own the full design lifecycle—from discovery to developer handoff.',
+      'I specialize in LMS, CMS, e-learning platforms, and data-heavy dashboards. I own the full design process, from discovery and user flows to responsive UI design, interactive prototyping, and developer handoff.',
     actions: [
       { label: 'Resume', contact: 'resume', icon: 'right' },
       { label: 'Works', section: 'work', icon: 'work' },
@@ -91,7 +91,7 @@ window.PORTFOLIO = {
       'A collection of projects where creativity, strategy, and user-centered thinking come together.',
     action: 'View project',
     projects: [
-      {
+      /* {
         title: 'PulseGrid LMS:',
         subtitle: 'Unified Enterprise Learning & Skill Analytics Ecosystem',
         role: 'UI/UX Designer',
@@ -109,6 +109,23 @@ window.PORTFOLIO = {
           'assets/images/projects/holi-full.webp',
         ],
         alt: 'Holi Dash project artwork',
+      }, */
+      {
+        title: 'LMS: Unified Learning & Performance Management Platform',
+        subtitle: '',
+        role: 'UI/UX Designer',
+        description:
+          'Designed a responsive learning management platform focused on simplifying course navigation, learning activities, and performance tracking. Created a consistent experience across devices, making complex learning workflows more accessible for learners, instructors, and administrators.',
+        tags: ['UI/UX Design', 'Responsive UI', 'Data Visualization'],
+        url: 'https://www.behance.net/',
+        switchSeconds: 4.5,
+        images: ['assets/images/projects/lms.webp',
+        ],
+        detailImages: [
+          'assets/images/projects/holi-dash-cover.webp',
+          'assets/images/projects/holi-full.webp',
+        ],
+        alt: 'Holi Dash project artwork',
       },
       {
         title: 'Mango Rush',
@@ -119,7 +136,7 @@ window.PORTFOLIO = {
         tags: ['Game Art', 'UI/UX Design', 'Interaction'],
         url: '',
         switchSeconds: 5,
-        images: ['assets/images/projects/blush-waves.jpg'],
+        images: ['assets/images/projects/lms.webp'],
         detailImages: [
           'assets/images/projects/mango-rush-cover.webp',
           'assets/images/projects/mango-full.webp',
@@ -135,10 +152,7 @@ window.PORTFOLIO = {
         tags: ['Game Art', 'UI/UX Design', 'Interaction'],
         url: '',
         switchSeconds: 6,
-        images: [
-          'assets/images/projects/lavender-ribbon.jpg',
-          'assets/images/projects/diya-quest-cover.webp',
-        ],
+        images: ['assets/images/projects/lms.webp',],
         detailImages: [
           'assets/images/projects/diya-quest-cover.webp',
           'assets/images/projects/diya-full.webp',
@@ -552,8 +566,8 @@ window.PORTFOLIO = {
       },
       {
         image: 'assets/images/screens/stitchbetter-lms.webp',
-        title: 'StitchBetter · Learning dashboard',
-        alt: 'Learning dashboard design for StitchBetter',
+        title: 'StitchBetter',
+        alt: 'Learning dashboard design for StitchBetter Learning dashboard design for StitchBetterLearning dashboard design for StitchBetter',
         position: '50% 50%',
       },
       {

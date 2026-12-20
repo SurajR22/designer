@@ -5,6 +5,28 @@ function setupPlayground() {
   if (!section) return;
 
   const group = content.playground;
+
+  // VR HOVER FONTS — edit the title and description settings separately.
+  // Font size is in pixels. Weight: 400 = regular, 500 = medium, 700 = bold.
+  // Letter spacing: '0em' = normal, '-0.02em' = tighter, '0.02em' = wider.
+  // Use a font already loaded by your website, such as Outfit or Urbanist.
+  const vrHoverFonts = {
+    title: {
+      family: "'Urbanist', sans-serif",
+      size: 14,
+      weight: 500,
+      lineHeight: 1.25,
+      letterSpacing: '0em',
+    },
+    description: {
+      family: "'Urbanist', sans-serif",
+      size: 14,
+      weight: 300,
+      lineHeight: 1.50,
+      letterSpacing: '0em',
+    },
+  };
+
   const sequence = section.querySelector('.playground-vr-sequence');
   const stage = section.querySelector('.playground-vr-stage');
   const product = section.querySelector('.playground-vr-product');
@@ -459,5 +481,184 @@ function paintMarquee() {
   });
   reducedMotion.addEventListener('change', measure);
   if ('ResizeObserver' in window) new ResizeObserver(measure).observe(product);
+  // VR image hover labels — paste inside setupPlayground(), before its last measure().
+  // White grab cursors: 26px hands with a thin 0.75px black outline.
+  const vrHandCursor = (outline, details) => {
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 26 26"><g stroke="#000" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round"><path fill="#fff" d="${outline}"/><path fill="none" d="${details}"/></g></svg>`;
+    return `url("data:image/svg+xml,${encodeURIComponent(svg)}") 13 13`;
+  };
+  const vrGrabHand = vrHandCursor(
+    'M8.4 12.1 7.3 6.6C7.05 5.4 7.5 4.4 8.3 4.2 9.2 3.95 9.8 4.6 10 5.6L10.8 9.1 10.1 3.7C10 2.5 10.6 1.7 11.55 1.6 12.5 1.5 13.2 2.2 13.3 3.4L13.8 8.7 14.4 3.9C14.55 2.8 15.2 2.2 16.1 2.3 17 2.4 17.5 3.2 17.4 4.3L17 9.4 18.4 5.9C18.8 4.9 19.6 4.5 20.4 4.9 21.2 5.2 21.5 6.1 21.1 7.1L19.9 11.4 20.1 14.8C20.2 17.4 18.8 19.5 17.1 21.3L17.1 24H9.3L9 21.3C7.3 20 6.2 18.8 5.4 17.5L2.8 13.5C2.2 12.6 2.4 11.5 3.2 11 4.1 10.4 5 10.7 5.7 11.6L7.9 14 8.4 12.1Z',
+    'M10.8 9.1 11.3 12.1M13.8 8.7 14 11.8M17 9.4 16.6 12.1',
+  );
+  const vrGrabbingHand = vrHandCursor(
+    'M7 12.7V8.9C7 7.6 7.65 6.9 8.7 6.9 9.6 6.9 10.2 7.5 10.3 8.3V7.5C10.3 6.25 11 5.6 12 5.6 13 5.6 13.6 6.35 13.6 7.5V7.8C13.6 6.65 14.25 6 15.25 6 16.2 6 16.9 6.7 16.9 7.9V8.6C16.9 7.5 17.55 6.9 18.5 7 19.5 7.1 20.2 7.8 20.2 9V14.3C20.2 17.1 19 19 17.1 21.2V24H9.3L9.1 21.4C7.5 20.1 6 18.5 5.1 16.8L3.9 14.8C3.2 13.6 3.4 12.5 4.4 12 5.3 11.6 6.2 11.9 7 12.7Z',
+    'M7 12.7 9 15M10.3 8.3V11.7M13.6 7.8V11.6M16.9 8.6V12',
+  );
+  const vrHoverMedia = matchMedia('(hover: hover) and (pointer: fine)');
+  const vrHoverStyle = document.createElement('style');
+  vrHoverStyle.textContent = `
+    #playground .playground-vr-art {
+      cursor: ${vrGrabHand}, grab !important;
+    }
+    #playground .playground-vr-art[data-dragging] {
+      cursor: ${vrGrabbingHand}, grabbing !important;
+    }
+    .vr-image-hover {
+      position: fixed; left: 0; top: 0; z-index: 1000;
+      width: min(290px, calc(100vw - 24px));
+      pointer-events: none; visibility: hidden;
+      font: 500 17px/1.25 'Outfit', sans-serif;
+      text-align: left; letter-spacing: -.02em;
+    }
+    .vr-image-hover[data-show] { visibility: visible; }
+    .vr-image-hover-title, .vr-image-hover-description {
+      position: relative; display: block; width: fit-content;
+      box-sizing: border-box; overflow-wrap: anywhere;
+    }
+    .vr-image-hover [hidden] { display: none; }
+    .vr-image-hover-title {
+      max-width: calc(100% - 24px); padding: 12px 18px;
+      color: #fff; background: #181818; border-radius: 26px;
+      border: 1px solid rgba(255, 255, 255, .24);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, .22);
+      font-family: ${vrHoverFonts.title.family};
+      font-size: ${vrHoverFonts.title.size}px;
+      font-weight: ${vrHoverFonts.title.weight};
+      line-height: ${vrHoverFonts.title.lineHeight};
+      letter-spacing: ${vrHoverFonts.title.letterSpacing};
+    }
+    .vr-image-hover-description {
+      max-width: calc(100% - 34px); margin: 12px 0 0 34px;
+      padding: 12px 16px; color: #fff; background: #18aceb;
+      border-radius: 24px;
+      font-family: ${vrHoverFonts.description.family};
+      font-size: ${vrHoverFonts.description.size}px;
+      font-weight: ${vrHoverFonts.description.weight};
+      line-height: ${vrHoverFonts.description.lineHeight};
+      letter-spacing: ${vrHoverFonts.description.letterSpacing};
+    }
+    .vr-image-hover-title::after, .vr-image-hover-description::after {
+      content: ''; position: absolute; width: 14px; height: 14px;
+      bottom: -7px; background: inherit;
+    }
+    .vr-image-hover-title::after {
+      left: 15px; clip-path: polygon(0 0, 100% 0, 0 100%);
+    }
+    .vr-image-hover-description::after {
+      right: 13px; clip-path: polygon(0 0, 100% 0, 100% 100%);
+    }
+  `;
+  section.append(vrHoverStyle);
+
+  const vrHover = element('div', 'vr-image-hover');
+  const vrHoverTitle = element('span', 'vr-image-hover-title');
+  const vrHoverDescription = element('span', 'vr-image-hover-description');
+  vrHover.setAttribute('aria-hidden', 'true');
+  vrHover.append(vrHoverTitle, vrHoverDescription);
+  document.body.append(vrHover);
+
+  let vrHoverPoint = null, vrHoverFrame = 0, vrHoverLayout = null;
+  let vrHoverItems = [], vrHoverItem = null, vrHoverWidth = 0, vrHoverHeight = 0;
+
+  // Re-measure the bubbles when a chosen font finishes loading.
+  document.fonts?.addEventListener('loadingdone', () => {
+    vrHoverItem = null;
+    queueVRHover();
+  });
+
+  function hideVRHover(clearPointer = false) {
+    vrHover.removeAttribute('data-show');
+    if (clearPointer) vrHoverPoint = null;
+    cancelAnimationFrame(vrHoverFrame);
+    vrHoverFrame = 0;
+  }
+
+  function drawVRHover() {
+    vrHoverFrame = 0;
+    if (!vrHoverPoint || !vrHoverMedia.matches || !inView || drag ||
+        document.hidden || !layout || lensProjection?.layout !== layout) {
+      hideVRHover();
+      return;
+    }
+
+    // Keep metadata aligned with successfully loaded images, including repeated images.
+    if (vrHoverLayout !== layout) {
+      const loaded = new Set(images.map((image) => image.currentSrc || image.src));
+      vrHoverItems = list(group.items).filter((item) => {
+        if (!clean(item.image)) return false;
+        try { return loaded.has(new URL(item.image, document.baseURI).href); }
+        catch { return false; }
+      });
+      vrHoverLayout = layout;
+      vrHoverItem = null;
+    }
+
+    const { x: clientX, y: clientY } = vrHoverPoint;
+    const rect = strip.getBoundingClientRect();
+    if (!rect.width || !rect.height || clientX < rect.left || clientX >= rect.right ||
+        clientY < rect.top || clientY >= rect.bottom ||
+        document.elementFromPoint(clientX, clientY) !== strip) {
+      hideVRHover(true);
+      return;
+    }
+
+    const x = (clientX - rect.left) / rect.width * layout.width;
+    const y = (clientY - rect.top) / rect.height * layout.height;
+    const columns = lensProjection.columns;
+    const step = columns[1]?.x || layout.width;
+    const column = columns[Math.min(columns.length - 1, Math.floor(x / step))];
+    const sourceX = column.left + (x - column.x) / column.ratio;
+    const position = wrap(sourceX + offset, layout.length);
+    const index = layout.cards.findIndex((card) =>
+      position >= card.start && position < card.start + card.width);
+    const item = y >= column.y && y <= column.y + column.h ? vrHoverItems[index] : null;
+
+    if (!item) {
+      vrHover.removeAttribute('data-show');
+    } else {
+      if (vrHoverItem !== item || vrHoverWidth !== vrHover.offsetWidth) {
+        vrHoverTitle.textContent = clean(item.title);
+        vrHoverDescription.textContent = clean(item.description) || clean(item.alt);
+        vrHoverTitle.hidden = !vrHoverTitle.textContent;
+        vrHoverDescription.hidden = !vrHoverDescription.textContent;
+        vrHoverItem = item;
+        vrHoverWidth = vrHover.offsetWidth;
+        vrHoverHeight = vrHover.offsetHeight;
+      }
+      const left = clamp(clientX + 16, 12, Math.max(12, innerWidth - vrHoverWidth - 12));
+      const preferredTop = clientY + 18 + vrHoverHeight + 20 > innerHeight
+        ? clientY - vrHoverHeight - 20 : clientY + 18;
+      const top = clamp(preferredTop, 12, Math.max(12, innerHeight - vrHoverHeight - 20));
+      vrHover.style.transform = `translate3d(${left}px, ${top}px, 0)`;
+      vrHover.toggleAttribute('data-show', !!(vrHoverTitle.textContent || vrHoverDescription.textContent));
+    }
+
+    // Only this lightweight hit test repeats; it does not redraw or blur the canvas.
+    vrHoverFrame = requestAnimationFrame(drawVRHover);
+  }
+
+  function queueVRHover() {
+    if (vrHoverPoint && !vrHoverFrame) vrHoverFrame = requestAnimationFrame(drawVRHover);
+  }
+  function trackVRHover(event) {
+    if (event.pointerType !== 'mouse' || !vrHoverMedia.matches) return;
+    vrHoverPoint = { x: event.clientX, y: event.clientY };
+    if (!drag) queueVRHover();
+  }
+  for (const type of ['pointerenter', 'pointermove', 'pointerup'])
+    strip.addEventListener(type, trackVRHover, { passive: true });
+  strip.addEventListener('pointerdown', () => hideVRHover());
+  strip.addEventListener('pointerleave', () => hideVRHover(true));
+  strip.addEventListener('pointercancel', () => hideVRHover(true));
+  strip.addEventListener('keydown', () => hideVRHover(true));
+  addEventListener('scroll', queueVRHover, { passive: true });
+  addEventListener('resize', () => { vrHoverItem = null; queueVRHover(); });
+  addEventListener('blur', () => hideVRHover(true));
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) hideVRHover(true);
+  });
+  vrHoverMedia.addEventListener('change', () => hideVRHover(true));
+
   measure();
 }
