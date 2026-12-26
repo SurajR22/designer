@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light" />
+  <title>NexaLearn LMS - UX Case Study | Suraj Ramesh</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,700;1,400;1,700&family=Outfit:wght@400;500;600;700;800&family=Urbanist:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+</head>
+<body id="top">
+  <!-- Minimal Fixed Glass Top Navigation ("Suraj R. / NEXALEARN LMS" + "Resume →") -->
+  <header id="site-header" class="masthead">
+    <div class="shell nav-inner">
+      <div class="nav-brand-group">
+        <a class="brand" id="brandLink" href="https://surajr22.github.io/designer/index.html" target="_blank" rel="noopener noreferrer">Suraj R.</a>
+        <span class="nav-brand-sep" aria-hidden="true">/</span>
+        <img class="nav-project-logo" src="assets/nexalearn-logo.svg" alt="NexaLearn" />
+      </div>
+      <button type="button" class="menu-button" aria-controls="main-nav" aria-expanded="false">Menu</button>
+      <nav class="nav-links" id="main-nav" aria-label="Primary navigation">
+        <a class="nav-link" href="https://surajr22.github.io/designer/index.html#work">Work</a>
+        <a class="nav-link" href="https://surajr22.github.io/designer/index.html#experience">Experience</a>
+        <a class="nav-link" href="https://surajr22.github.io/designer/index.html#certificates">Certifications</a>
+        <a class="nav-link" href="#contact" data-section="contact">Contact</a>
+        <a class="nav-resume pill" href="https://surajr22.github.io/designer/assets/documents/surajresume.pdf" target="_blank" rel="noopener noreferrer">
+          Resume <img class="icon icon-right" src="assets/icons/arrow-right.svg" alt="" aria-hidden="true" />
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Case Study Body (Sticky "ON THIS PAGE" Vertical Position Indicator + Sections 01-11) -->
+  <div class="page-shell shell">
+    <aside class="chapter-rail" aria-label="On this page">
+      <div class="chapter-rail-inner">
+        <div class="rail-label">ON THIS PAGE</div>
+        <nav class="rail-nav" id="chapterRailNav">
+          <span class="rail-active-bar" id="railActiveBar" aria-hidden="true"></span>
+          <a href="#overview" class="rail-link is-active" data-section="overview">01 / Overview</a>
+          <a href="#b2b-model" class="rail-link" data-section="b2b-model">02 / B2B product model</a>
+          <a href="#challenge" class="rail-link" data-section="challenge">03 / Challenge</a>
+          <a href="#ownership" class="rail-link" data-section="ownership">04 / My ownership</a>
+          <a href="#structure" class="rail-link" data-section="structure">05 / Product structure</a>
+          <a href="#journeys" class="rail-link" data-section="journeys">06 / User journeys</a>
+          <a href="#design-system" class="rail-link" data-section="design-system">07 / Design system</a>
+          <a href="#components" class="rail-link" data-section="components">08 / Components</a>
+          <a href="#experience" class="rail-link" data-section="experience">09 / Product experience</a>
+          <a href="#responsive" class="rail-link" data-section="responsive">10 / Responsive design</a>
+          <a href="#impact" class="rail-link" data-section="impact">11 / Handoff &amp; impact</a>
+        </nav>
+      </div>
+    </aside>
+
+    <main class="case-main" id="caseMain">
+      <!-- 01 / OVERVIEW -->
+      <section class="section overview-section" id="overview">
+        <div class="eyebrow">01 / OVERVIEW - ENTERPRISE B2B LMS</div>
+        <h1 class="hero-title" id="heroTitle"></h1>
+        <div class="hero-tags" id="heroTags" aria-label="Project domains">
+          <span class="hero-tag">Enterprise UX</span>
+          <span class="hero-tag">B2B SaaS</span>
+          <span class="hero-tag">Design System</span>
+          <span class="hero-tag">Data Visualization</span>
+        </div>
+        <p class="hero-subtitle" id="heroSubtitle"></p>
+        <div class="hero-actions">
+          <a href="#experience" class="btn-primary">Jump to Product Experience</a>
+          <button type="button" class="btn-secondary" id="openHeroLightboxBtn">Inspect Full Screen</button>
+        </div>
+
+        <div class="meta-strip" id="metaStrip"></div>
+
+        <figure class="showcase-frame hero-showcase-frame" id="heroShowcaseFrame">
+          <div class="showcase-toolbar">
+            <span class="mono-caption" id="heroFigureLabel">EMPLOYEE PORTAL DASHBOARD</span>
+            <div class="toolbar-controls">
+              <button type="button" class="pill-toggle is-active" id="togglePinsBtn" aria-pressed="true">
+                <span class="pin-dot" aria-hidden="true"></span> UX Pins: On
+              </button>
+            </div>
+          </div>
+          <div class="showcase-media-wrap">
+            <img id="heroImage" src="" alt="" class="showcase-img" />
+            <div class="pins-layer" id="heroPinsLayer"></div>
+            <div class="pin-popover" id="pinPopover" hidden>
+              <div class="pin-popover-head">
+                <span class="pin-popover-badge" id="pinPopoverBadge">01</span>
+                <strong id="pinPopoverTitle"></strong>
+                <button type="button" class="pin-close-btn" id="pinCloseBtn" aria-label="Close annotation">&times;</button>
+              </div>
+              <p id="pinPopoverBody"></p>
+            </div>
+          </div>
+          <figcaption class="showcase-caption" id="heroCaption"></figcaption>
+        </figure>
+      </section>
+
+      <!-- 02 / B2B PRODUCT MODEL -->
+      <section class="section" id="b2b-model">
+        <div class="section-header">
+          <div class="eyebrow">02 / B2B PRODUCT MODEL</div>
+          <h2 class="section-title" id="b2bTitle"></h2>
+          <p class="section-intro" id="b2bIntro"></p>
+        </div>
+        <figure class="showcase-frame">
+          <div class="showcase-toolbar">
+            <span class="mono-caption">B2B PRODUCT MODEL</span>
+            <span class="mono-tag">PRODUCT LICENSING FLOW</span>
+          </div>
+          <div class="showcase-media-wrap">
+            <img id="b2bModelImage" src="assets/b2b-product-model.webp" alt="B2B product model flow from LMS product provider through Product Licensing to Client organization and through Learning Access to Employee / learner" class="showcase-img" />
+          </div>
+          <figcaption class="showcase-caption">Three-tier B2B licensing model connecting the LMS product provider, client organization, and employee learner portal.</figcaption>
+        </figure>
+        <div class="scope-callout" role="note" aria-label="My design scope">
+          <h3 class="scope-callout-title">My design scope</h3>
+          <p class="scope-callout-body">This case study focuses only on the Employee / Learner Portal. The client-company administration and platform-management experiences are outside the design scope, except where they help explain the product ecosystem.</p>
+        </div>
+      </section>
+
+      <!-- 03 / CHALLENGE -->
+      <section class="section" id="challenge">
+        <div class="section-header">
+          <div class="eyebrow">03 / CHALLENGE</div>
+          <h2 class="section-title">Making workplace learning easier to navigate.</h2>
+          <p class="section-intro">Employees need to fit learning around their day-to-day responsibilities. The portal should make it straightforward to understand what learning is available, continue active courses and see how learning is progressing.</p>
+        </div>
+
+        <div class="challenge-grid">
+          <article class="challenge-card">
+            <div class="challenge-icon is-indigo" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="7"/>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+              </svg>
+            </div>
+            <h3 class="challenge-card-title">Course discoverability</h3>
+            <p class="challenge-card-body">Help employees find assigned and available courses without having to search through unclear navigation.</p>
+          </article>
+
+          <article class="challenge-card">
+            <div class="challenge-icon is-emerald" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="4" width="16" height="16" rx="3"/>
+                <line x1="8" y1="9" x2="16" y2="9"/>
+                <line x1="8" y1="13" x2="16" y2="13"/>
+                <line x1="8" y1="17" x2="13" y2="17"/>
+              </svg>
+            </div>
+            <h3 class="challenge-card-title">Learning continuity</h3>
+            <p class="challenge-card-body">Make it easy to identify incomplete courses and return to learning activities.</p>
+          </article>
+
+          <article class="challenge-card">
+            <div class="challenge-icon is-amber" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9"/>
+                <polyline points="12 7 12 12 15.5 14"/>
+              </svg>
+            </div>
+            <h3 class="challenge-card-title">Progress visibility</h3>
+            <p class="challenge-card-body">Present course status and completion information in a way that is easy to scan and understand.</p>
+          </article>
+
+          <article class="challenge-card">
+            <div class="challenge-icon is-rose" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="4" width="14" height="11" rx="2"/>
+                <line x1="6" y1="19" x2="12" y2="19"/>
+                <line x1="9" y1="15" x2="9" y2="19"/>
+                <rect x="16" y="9" width="6" height="11" rx="1.5"/>
+              </svg>
+            </div>
+            <h3 class="challenge-card-title">Cross-device usability</h3>
+            <p class="challenge-card-body">Keep key learning tasks usable across desktop, tablet and mobile screen sizes.</p>
+          </article>
+        </div>
+
+        <div class="scope-callout" role="note" aria-label="Design question">
+          <h3 class="scope-callout-title">Design question</h3>
+          <p class="scope-callout-body">How might we create a centralized learning experience that helps employees discover, engage with and track their training with minimal friction?</p>
+        </div>
+      </section>
+
+      <!-- 04 / MY OWNERSHIP -->
+      <section class="section" id="ownership">
+        <div class="section-header">
+          <div class="eyebrow">04 / MY OWNERSHIP</div>
+          <h2 class="section-title" id="ownershipTitle"></h2>
+          <p class="section-intro" id="ownershipIntro"></p>
+        </div>
+        <div class="method-pills" id="ownershipTags"></div>
+        <div class="two-col-grid" id="ownershipGrid"></div>
+      </section>
+
+      <!-- 05 / PRODUCT STRUCTURE -->
+      <section class="section" id="structure">
+        <div class="section-header">
+          <div class="eyebrow">05 / PRODUCT STRUCTURE</div>
+          <h2 class="section-title">A structure built around learner tasks.</h2>
+          <p class="section-intro">I grouped the portal around the activities employees need to complete: understanding their learning, finding courses, accessing content and checking progress. The architecture below is a starting structure and should be aligned with the final product features.</p>
+        </div>
+
+        <figure class="showcase-frame">
+          <div class="showcase-toolbar">
+            <span class="mono-caption">PRODUCT STRUCTURE &amp; IA USER FLOW</span>
+            <span class="mono-tag">IA-BASED USER FLOW</span>
+          </div>
+          <div class="showcase-media-wrap">
+            <img id="structureImage" src="assets/product-structure-userflow.webp" alt="NexaLearn Employee Portal end-to-end user flow mapped across Core Learning, Learning Paths, Skills and Development, Full-Page Course Player, Timed Assessment, and Verified Certificates" class="showcase-img" />
+          </div>
+          <figcaption class="showcase-caption">End-to-end employee user flow derived from the 4 IA clusters - connecting SSO Login and the Dashboard Hub across My Learning, Learning Paths, Skills &amp; Development, the Full-Page Course Player, Timed Assessments, and Verified Certificates.</figcaption>
+        </figure>
+
+        <div class="scope-callout" role="note" aria-label="Structure principle">
+          <h3 class="scope-callout-title">Structure principle</h3>
+          <p class="scope-callout-body">Design the portal around the employee’s learning journey. Prioritise frequently used features in the main navigation, and organise related tools and information into clear sections for easy access.</p>
+        </div>
+
+        <!-- Card Sorting Workshop Results -->
+        <div class="ux-artifact-card" id="cardSortingSection">
+          <div class="artifact-head">
+            <div>
+              <div class="eyebrow">CARD SORTING · OPEN &amp; CLOSED SYNTHESIS</div>
+              <h3 class="card-heading">Menu Taxonomy &amp; Participant Agreement</h3>
+            </div>
+            <span class="mono-tag">SORTED IA CLUSTERS</span>
+          </div>
+          <div id="cardSortingBody"></div>
+        </div>
+
+        <!-- Visual Information Architecture Tree -->
+        <div class="ux-artifact-card" id="iaTreeSection">
+          <div class="artifact-head">
+            <div>
+              <div class="eyebrow">INFORMATION ARCHITECTURE (IA)</div>
+              <h3 class="card-heading">Employee Portal Sitemap &amp; Hierarchy</h3>
+            </div>
+            <span class="mono-tag">MAX DEPTH: 2 CLICKS</span>
+          </div>
+          <div class="ia-tree" id="iaTreeBody"></div>
+        </div>
+      </section>
+
+      <!-- 06 / USER JOURNEYS -->
+      <section class="section" id="journeys">
+        <div class="section-header">
+          <div class="eyebrow">06 / USER JOURNEYS</div>
+          <h2 class="section-title" id="journeysTitle"></h2>
+          <p class="section-intro" id="journeysIntro"></p>
+        </div>
+
+        <div class="persona-explorer">
+          <div class="persona-tabs" id="personaTabs" role="tablist" aria-label="User personas and journeys"></div>
+          <div class="persona-panel persona-sheet" id="personaPanel" role="tabpanel"></div>
+        </div>
+
+        <!-- Visual End-to-End User Flow -->
+        <div class="ux-artifact-card" id="userFlowSection">
+          <div class="artifact-head">
+            <div>
+              <div class="eyebrow">END-TO-END USER FLOW</div>
+              <h3 class="card-heading">From Login to Verified Credential &amp; Skill Update</h3>
+            </div>
+            <span class="mono-tag">DECISION-BRANCHED FLOW</span>
+          </div>
+          <div class="user-flow-canvas" id="userFlowBody"></div>
+        </div>
+      </section>
+
+      <!-- 07 / DESIGN SYSTEM -->
+      <section class="section" id="design-system">
+        <div class="section-header">
+          <div class="eyebrow">07 / DESIGN SYSTEM</div>
+          <h2 class="section-title" id="dsTitle"></h2>
+          <p class="section-intro" id="dsIntro"></p>
+        </div>
+
+        <div class="ux-artifact-card">
+          <div class="artifact-head">
+            <div>
+              <div class="eyebrow">COLOR SYSTEM</div>
+              <h3 class="card-heading">Brand, Semantic &amp; Neutral Palette</h3>
+            </div>
+            <span class="mono-tag">CLICK ANY SWATCH TO COPY HEX</span>
+          </div>
+          <div class="token-swatch-grid" id="dsSwatches"></div>
+        </div>
+
+        <div class="ux-artifact-card">
+          <div class="artifact-head">
+            <div>
+              <div class="eyebrow">TYPOGRAPHY &amp; FONTS</div>
+              <h3 class="card-heading">Type Scale, Weights &amp; Hierarchy</h3>
+            </div>
+            <span class="mono-tag">OUTFIT FONT SYSTEM</span>
+          </div>
+          <div class="type-scale-list" id="dsTypography"></div>
+        </div>
+
+        <div class="ux-artifact-card">
+          <div class="artifact-head">
+            <div>
+              <div class="eyebrow">ICONOGRAPHY</div>
+              <h3 class="card-heading">20px Optical Stroke Icon Set</h3>
+            </div>
+            <span class="mono-tag">1.75PX STROKE · ROUNDED CAPS</span>
+          </div>
+          <div class="icon-specimen-grid" id="dsIcons"></div>
+        </div>
+
+        <div class="ds-spec-grid" id="dsSpecs" style="margin-top: 20px;"></div>
+      </section>
+
+      <!-- 08 / COMPONENTS -->
+      <section class="section" id="components">
+        <div class="section-header">
+          <div class="eyebrow">08 / COMPONENTS</div>
+          <h2 class="section-title" id="componentsTitle"></h2>
+          <p class="section-intro" id="componentsIntro"></p>
+        </div>
+
+        <div class="ui-explorer">
+          <div class="ui-explorer-head">
+            <div class="segmented-control" id="componentFilterTabs" role="tablist" aria-label="Component categories"></div>
+            <span class="mono-tag">LIVE INTERACTIVE SPECIMENS</span>
+          </div>
+          <div class="component-live-stage" id="componentLiveStage"></div>
+          <div class="three-col-grid" id="componentsGrid"></div>
+        </div>
+      </section>
+
+      <!-- 09 / PRODUCT EXPERIENCE -->
+      <section class="section" id="experience">
+        <div class="section-header">
+          <div class="eyebrow">09 / PRODUCT EXPERIENCE</div>
+          <h2 class="section-title" id="expTitle"></h2>
+          <p class="section-intro" id="expIntro"></p>
+        </div>
+
+        <div class="all-screens-stack" id="allScreensGallery"></div>
+
+        <div class="three-col-grid" id="expHighlights" style="margin-top: 28px;"></div>
+      </section>
+
+      <!-- 10 / RESPONSIVE DESIGN -->
+      <section class="section" id="responsive">
+        <div class="section-header">
+          <div class="eyebrow">10 / RESPONSIVE DESIGN</div>
+          <h2 class="section-title" id="respTitle"></h2>
+          <p class="section-intro" id="respIntro"></p>
+        </div>
+
+        <div class="responsive-wireframe-card">
+          <img id="responsiveWireframeImg" src="assets/responsive-dashboard-mockup.webp" alt="NexaLearn Employee Dashboard responsive mockup across desktop, tablet, and mobile devices" class="responsive-wireframe-img" />
+        </div>
+
+        <div class="responsive-explorer">
+          <div class="responsive-head">
+            <div class="segmented-control" id="breakpointTabs" role="tablist" aria-label="Responsive breakpoints"></div>
+            <span class="mono-tag" id="breakpointDimLabel">1440px · 12-COL FLUID GRID</span>
+          </div>
+          <div class="responsive-detail-grid" id="responsiveDetailGrid"></div>
+        </div>
+      </section>
+
+      <!-- 11 / HANDOFF & IMPACT -->
+      <section class="section" id="impact">
+        <div class="section-header">
+          <div class="eyebrow">11 / HANDOFF &amp; IMPACT</div>
+          <h2 class="section-title" id="impactTitle"></h2>
+        </div>
+
+        <div class="kpi-grid" id="impactKpis"></div>
+
+        <figure class="showcase-frame handoff-showcase-frame">
+          <div class="showcase-toolbar">
+            <span class="mono-caption">FIGMA DEV MODE · COMPONENT &amp; TOKEN INSPECTION</span>
+          </div>
+          <div class="showcase-media-wrap">
+            <img
+              id="devHandoffImg"
+              src="assets/figma-dev-handoff.jpg"
+              alt="Figma Dev Mode developer handoff showing Auto Layout sizing, Outfit typography tokens, and hex color values for the NexaLearn Employee Dashboard"
+              class="showcase-img"
+            />
+          </div>
+          <figcaption class="showcase-caption">
+            Engineering-ready Figma Dev Mode handoff exposing Auto Layout constraints (Fill &times; Hug), Outfit typography scales, spacing metrics, and semantic hex color tokens for direct front-end build.
+          </figcaption>
+        </figure>
+
+        <div class="reflection-grid">
+          <div class="reflection-card">
+            <div class="eyebrow">DESIGN-TO-DEV HANDOFF</div>
+            <blockquote class="editorial-quote" id="impactQuote"></blockquote>
+            <div class="quote-author" id="impactQuoteAuthor"></div>
+          </div>
+          <div class="reflection-card">
+            <div class="eyebrow">KEY LEARNINGS &amp; NEXT STEPS</div>
+            <ul class="learning-list" id="impactLearnings"></ul>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Exact version 7.3 Contact Footer & Signature Bar -->
+  <footer id="contact">
+    <div class="footer-main shell">
+      <img class="guides" src="assets/icons/footer-guides.svg" alt="" aria-hidden="true" />
+      <div class="footer-copy">
+        <h2>Let’s build something<br />together!</h2>
+        <p class="footer-desc">Open to full-time UI/UX roles and select design collaborations.</p>
+        <p class="availability">Available for work</p>
+        <a class="back-top" href="#top" aria-label="Back to top">
+          <img src="assets/icons/arrow-up.svg" alt="" aria-hidden="true" />
+        </a>
+      </div>
+
+      <div class="footer-links">
+        <h3 class="eyebrow">Connect with me</h3>
+
+        <div class="contact-row" data-copy-row>
+          <a class="contact-link" href="mailto:surajramesh2210@gmail.com">
+            <img class="icon" src="assets/icons/email.svg" alt="" aria-hidden="true" />
+            <span>surajramesh2210@gmail.com</span>
+          </a>
+          <button type="button" class="copy-button" data-copy-value="surajramesh2210@gmail.com" aria-label="Copy email">
+            <img class="icon" src="assets/icons/copy.svg" alt="" aria-hidden="true" />
+          </button>
+          <span class="copy-tip" role="status"></span>
+        </div>
+
+        <div class="contact-row" data-copy-row>
+          <a class="contact-link" href="tel:+918946082923">
+            <img class="icon" src="assets/icons/phone.svg" alt="" aria-hidden="true" />
+            <span>+91 89460 82923</span>
+          </a>
+          <button type="button" class="copy-button" data-copy-value="+91 89460 82923" aria-label="Copy phone">
+            <img class="icon" src="assets/icons/copy.svg" alt="" aria-hidden="true" />
+          </button>
+          <span class="copy-tip" role="status"></span>
+        </div>
+
+        <div class="contact-row">
+          <a class="contact-link" href="https://www.linkedin.com/in/surajramesh22/" target="_blank" rel="noopener noreferrer">
+            <img class="icon" src="assets/icons/linkedin.svg" alt="" aria-hidden="true" />
+            <span>LinkedIn</span>
+            <img class="icon icon-external" src="assets/icons/arrow-external.svg" alt="" aria-hidden="true" />
+          </a>
+        </div>
+
+        <div class="contact-row">
+          <a class="contact-link" href="https://surajr22.github.io/designer/assets/documents/surajresume.pdf" target="_blank" rel="noopener noreferrer">
+            <img class="icon" src="assets/icons/resume.svg" alt="" aria-hidden="true" />
+            <span>Resume</span>
+            <img class="icon icon-external" src="assets/icons/arrow-external.svg" alt="" aria-hidden="true" />
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="signature shell">
+      <span>&copy; <span id="footerYear">2026</span> Suraj Ramesh</span>
+      <span class="credits">
+        Designed on <img class="icon" src="assets/icons/figma.svg" alt="Figma" />
+      </span>
+    </div>
+  </footer>
+
+  <aside id="depth" class="depth" aria-hidden="true"></aside>
+
+  <!-- Fullscreen Lightbox Modal (Arrow-Key & Click Navigable) -->
+  <div class="lightbox-backdrop" id="lightboxModal" role="dialog" aria-modal="true" aria-label="Image viewer" hidden>
+    <div class="lightbox-dialog">
+      <div class="lightbox-header">
+        <span class="mono-caption" id="lightboxCounter">01 / 08</span>
+        <span class="lightbox-title" id="lightboxTitle"></span>
+        <button type="button" class="lightbox-close" id="lightboxCloseBtn" aria-label="Close lightbox">&times;</button>
+      </div>
+      <div class="lightbox-stage">
+        <button type="button" class="lightbox-nav prev" id="lightboxPrevBtn" aria-label="Previous image"><img class="nav-arrow-icon is-left" src="assets/icons/arrow-right.svg" alt="" aria-hidden="true" /></button>
+        <img id="lightboxImg" src="" alt="" />
+        <button type="button" class="lightbox-nav next" id="lightboxNextBtn" aria-label="Next image"><img class="nav-arrow-icon" src="assets/icons/arrow-right.svg" alt="" aria-hidden="true" /></button>
+      </div>
+      <div class="lightbox-caption" id="lightboxCaption"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

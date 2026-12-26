@@ -9,11 +9,11 @@ window.PORTFOLIO = {
   site: {
     name: 'Suraj Ramesh',
     signature: 'Suraj R.',
-    title: 'Suraj Ramesh — UI/UX Designer',
+    title: 'Suraj R - UI/UX Designer',
     description:
       'Interface design for learning platforms, enterprise workflows and data-heavy dashboards. Selected work by Suraj Ramesh in Chennai.',
     certificateTitle: 'Certifications — Suraj Ramesh',
-    favicon: 'assets/images/hero/profile.jpg',
+    favicon: 'assets/images/hero/favicon.svg',
     homeOrder: [
       'hero',
       'work',
@@ -111,13 +111,13 @@ window.PORTFOLIO = {
         alt: 'Holi Dash project artwork',
       }, */
       {
-        title: 'LMS: Unified Learning & Performance Management Platform',
-        subtitle: '',
+        title: 'NexaLearn:',
+        subtitle: 'Enterprise Employee Learning & Skills Portal',
         role: 'UI/UX Designer',
         description:
-          'Designed a responsive learning management platform focused on simplifying course navigation, learning activities, and performance tracking. Created a consistent experience across devices, making complex learning workflows more accessible for learners, instructors, and administrators.',
-        tags: ['UI/UX Design', 'Responsive UI', 'Data Visualization'],
-        url: 'https://www.behance.net/',
+          'An end-to-end B2B employee learning portal that unifies course discovery, structured learning paths, and skill-gap tracking in one workspace. Backed by a modular design system, it turns fragmented corporate training and competency metrics into clear, self-directed learner workflows.',
+        tags: ['Enterprise UX', 'B2B SaaS', 'Design System', 'Data Visualization'],
+        url: 'selected works/nexalearn-lms/nexalearn.html',
         switchSeconds: 4.5,
         images: ['assets/images/projects/lms.webp',
         ],
@@ -641,7 +641,7 @@ window.PORTFOLIO = {
     ],
     credits: [
       { text: 'Designed on', name: 'Figma', icon: 'figma' },
-      { text: 'built with', name: 'ChatGPT', icon: 'chatgpt' },
+      // { text: 'built with', name: 'ChatGPT', icon: 'chatgpt' },
     ],
   },
 
