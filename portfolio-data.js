@@ -117,7 +117,7 @@ window.PORTFOLIO = {
         description:
           'An end-to-end B2B employee learning portal that unifies course discovery, structured learning paths, and skill-gap tracking in one workspace. Backed by a modular design system, it turns fragmented corporate training and competency metrics into clear, self-directed learner workflows.',
         tags: ['Enterprise UX', 'B2B SaaS', 'Design System', 'Data Visualization'],
-        url: 'selected works/nexalearn-lms/nexalearn.html',
+        url: 'nexalearnlms/nexalearn.html',
         switchSeconds: 4.5,
         images: ['assets/images/projects/lms.webp',
         ],

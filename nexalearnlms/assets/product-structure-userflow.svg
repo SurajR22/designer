@@ -1,0 +1,181 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 700" width="1280" height="700" role="img" aria-label="NexaLearn Employee Portal User Flow based on Information Architecture and Card Sorting clusters">
+  <defs>
+    <marker id="arrow-indigo" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#5758D6"/>
+    </marker>
+    <marker id="arrow-emerald" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#23966B"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#D97706"/>
+    </marker>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#8C90A6"/>
+    </marker>
+    <filter id="cardShadow" x="-4%" y="-6%" width="108%" height="118%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#25285B" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+
+  <!-- Subtle Canvas Background -->
+  <rect width="1280" height="700" rx="16" fill="#F8F8FC"/>
+  <g opacity="0.06" stroke="#5758D6" stroke-width="1">
+    <line x1="0" y1="140" x2="1280" y2="140"/>
+    <line x1="0" y1="280" x2="1280" y2="280"/>
+    <line x1="0" y1="420" x2="1280" y2="420"/>
+    <line x1="0" y1="560" x2="1280" y2="560"/>
+    <line x1="320" y1="0" x2="320" y2="700"/>
+    <line x1="640" y1="0" x2="640" y2="700"/>
+    <line x1="960" y1="0" x2="960" y2="700"/>
+  </g>
+
+  <!-- Header Legend Strip -->
+  <text x="40" y="42" font-family="Outfit, sans-serif" font-size="13" font-weight="700" letter-spacing="1.4" fill="#5758D6">NEXALEARN EMPLOYEE PORTAL · IA-DRIVEN USER FLOW</text>
+  <g transform="translate(815, 25)" font-family="Outfit, sans-serif" font-size="12" font-weight="600" fill="#6B6B85">
+    <circle cx="8" cy="12" r="5" fill="#5758D6"/>
+    <text x="20" y="16">Core Learning Flow</text>
+    <circle cx="152" cy="12" r="5" fill="#D97706"/>
+    <text x="164" y="16">Decision / Retry</text>
+    <circle cx="282" cy="12" r="5" fill="#23966B"/>
+    <text x="294" y="16">Verified Outcome</text>
+  </g>
+
+  <!-- ==================== ROW 1: ENTRY & DASHBOARD HUB ==================== -->
+  <!-- Node: SSO Portal Login -->
+  <g transform="translate(40, 74)" filter="url(#cardShadow)">
+    <rect width="260" height="92" rx="14" fill="#25285B"/>
+    <rect x="16" y="14" width="66" height="20" rx="10" fill="rgba(255,255,255,0.14)"/>
+    <text x="49" y="28" text-anchor="middle" font-family="Outfit, sans-serif" font-size="10" font-weight="700" letter-spacing="0.8" fill="#E4E3FF">ENTRY</text>
+    <text x="16" y="56" font-family="Outfit, sans-serif" font-size="18" font-weight="700" fill="#FFFFFF">SSO Portal Login</text>
+    <text x="16" y="76" font-family="Outfit, sans-serif" font-size="12.5" font-weight="500" fill="#C7C6EC">Acme Global Technologies Auth</text>
+  </g>
+
+  <!-- Arrow: Login -> Dashboard -->
+  <path d="M 300 120 L 384 120" fill="none" stroke="#5758D6" stroke-width="2.5" marker-end="url(#arrow-indigo)"/>
+  <text x="342" y="110" text-anchor="middle" font-family="Outfit, sans-serif" font-size="11" font-weight="700" fill="#5758D6">SSO</text>
+
+  <!-- Node: Employee Dashboard Hub -->
+  <g transform="translate(390, 70)" filter="url(#cardShadow)">
+    <rect width="500" height="100" rx="14" fill="#FFFFFF" stroke="#5758D6" stroke-width="2"/>
+    <rect x="18" y="14" width="152" height="20" rx="10" fill="#F0EFFF"/>
+    <text x="94" y="28" text-anchor="middle" font-family="Outfit, sans-serif" font-size="10" font-weight="700" letter-spacing="0.8" fill="#5758D6">PORTAL HUB · L1</text>
+    <text x="18" y="58" font-family="Outfit, sans-serif" font-size="19" font-weight="800" fill="#24243A">Employee Dashboard</text>
+    <text x="18" y="80" font-family="Outfit, sans-serif" font-size="13" font-weight="500" fill="#6B6B85">4 KPI Cards · Continue Learning · Upcoming Deadlines · Announcements</text>
+  </g>
+
+  <!-- Arrow: Dashboard -> Quick Search / Notifications (Cluster 04) -->
+  <path d="M 890 120 L 966 120" fill="none" stroke="#8C90A6" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arrow-slate)"/>
+
+  <!-- Node: Workspace & Account (Cluster 04) -->
+  <g transform="translate(972, 74)" filter="url(#cardShadow)">
+    <rect width="268" height="92" rx="14" fill="#FFFFFF" stroke="#E7E6F2" stroke-width="1.5"/>
+    <rect x="16" y="14" width="156" height="20" rx="10" fill="#F3F4F8"/>
+    <text x="94" y="28" text-anchor="middle" font-family="Outfit, sans-serif" font-size="10" font-weight="700" letter-spacing="0.7" fill="#6B6B85">WORKSPACE &amp; OPS · 100%</text>
+    <text x="16" y="56" font-family="Outfit, sans-serif" font-size="17" font-weight="700" fill="#24243A">Notifications &amp; Profile</text>
+    <text x="16" y="76" font-family="Outfit, sans-serif" font-size="12.5" font-weight="500" fill="#6B6B85">Global Search · Alerts · Preferences</text>
+  </g>
+
+  <!-- ==================== CONNECTORS: DASHBOARD -> 3 PRIMARY IA CLUSTERS ==================== -->
+  <!-- Trunk down from Dashboard -->
+  <path d="M 640 170 L 640 206" fill="none" stroke="#5758D6" stroke-width="2.2"/>
+  <path d="M 185 206 L 1095 206" fill="none" stroke="#5758D6" stroke-width="2.2"/>
+  <!-- 3 vertical drops to IA cluster nodes -->
+  <path d="M 185 206 L 185 236" fill="none" stroke="#5758D6" stroke-width="2.2" marker-end="url(#arrow-indigo)"/>
+  <path d="M 640 206 L 640 236" fill="none" stroke="#5758D6" stroke-width="2.2" marker-end="url(#arrow-indigo)"/>
+  <path d="M 1095 206 L 1095 236" fill="none" stroke="#5758D6" stroke-width="2.2" marker-end="url(#arrow-indigo)"/>
+
+  <!-- ==================== ROW 2: IA CLUSTER MODULES ==================== -->
+  <!-- Cluster 01: Core Learning (My Learning) -->
+  <g transform="translate(40, 244)" filter="url(#cardShadow)">
+    <rect width="340" height="122" rx="14" fill="#FFFFFF" stroke="#D9D8F7" stroke-width="1.8"/>
+    <rect x="18" y="16" width="142" height="20" rx="10" fill="#F0EFFF"/>
+    <text x="89" y="30" text-anchor="middle" font-family="Outfit, sans-serif" font-size="10" font-weight="700" letter-spacing="0.7" fill="#5758D6">CORE LEARNING · 94%</text>
+    <text x="18" y="60" font-family="Outfit, sans-serif" font-size="18" font-weight="700" fill="#24243A">My Learning Catalog</text>
+    <text x="18" y="82" font-family="Outfit, sans-serif" font-size="12.5" font-weight="500" fill="#6B6B85">Assigned &amp; Recommended Courses</text>
+    <text x="18" y="102" font-family="Outfit, sans-serif" font-size="12" font-weight="600" fill="#5758D6">3-State Filters · Course Details Overview</text>
+  </g>
+
+  <!-- Cluster 02: Learning Paths -->
+  <g transform="translate(470, 244)" filter="url(#cardShadow)">
+    <rect width="340" height="122" rx="14" fill="#FFFFFF" stroke="#D9D8F7" stroke-width="1.8"/>
+    <rect x="18" y="16" width="152" height="20" rx="10" fill="#F0EFFF"/>
+    <text x="94" y="30" text-anchor="middle" font-family="Outfit, sans-serif" font-size="10" font-weight="700" letter-spacing="0.7" fill="#5758D6">STRUCTURED TRACKS</text>
+    <text x="18" y="60" font-family="Outfit, sans-serif" font-size="18" font-weight="700" fill="#24243A">Learning Paths</text>
+    <text x="18" y="82" font-family="Outfit, sans-serif" font-size="12.5" font-weight="500" fill="#6B6B85">Required Compliance &amp; Career Tracks</text>
+    <text x="18" y="102" font-family="Outfit, sans-serif" font-size="12" font-weight="600" fill="#5758D6">Ordered Course Sequences · Track Progress</text>
+  </g>
+
+  <!-- Cluster 03: Skills & Development -->
+  <g transform="translate(900, 244)" filter="url(#cardShadow)">
+    <rect width="340" height="122" rx="14" fill="#FFFFFF" stroke="#E2D9F9" stroke-width="1.8"/>
+    <rect x="18" y="16" width="148" height="20" rx="10" fill="#F4F0FF"/>
+    <text x="92" y="30" text-anchor="middle" font-family="Outfit, sans-serif" font-size="10" font-weight="700" letter-spacing="0.7" fill="#7C5CE0">SKILLS &amp; GROWTH · 88%</text>
+    <text x="18" y="60" font-family="Outfit, sans-serif" font-size="18" font-weight="700" fill="#24243A">Skills &amp; Development</text>
+    <text x="18" y="82" font-family="Outfit, sans-serif" font-size="12.5" font-weight="500" fill="#6B6B85">Role Competency Gaps &amp; Dev Goals</text>
+    <text x="18" y="102" font-family="Outfit, sans-serif" font-size="12" font-weight="600" fill="#7C5CE0">Priority Gaps → Recommended Courses</text>
+  </g>
+
+  <!-- ==================== CONNECTORS: CLUSTERS -> FULL-PAGE COURSE PLAYER ==================== -->
+  <path d="M 210 366 L 210 434" fill="none" stroke="#5758D6" stroke-width="2.4" marker-end="url(#arrow-indigo)"/>
+  <path d="M 640 366 L 640 404 L 240 404 L 240 434" fill="none" stroke="#5758D6" stroke-width="2.2" marker-end="url(#arrow-indigo)"/>
+  <text x="440" y="396" text-anchor="middle" font-family="Outfit, sans-serif" font-size="11.5" font-weight="700" fill="#5758D6">Launch / Resume Selected Course</text>
+
+  <!-- ==================== ROW 3: EXECUTION -> ASSESSMENT -> VERIFIED PROOF ==================== -->
+  <!-- Step A: Full-Page Course Player -->
+  <g transform="translate(40, 442)" filter="url(#cardShadow)">
+    <rect width="340" height="148" rx="14" fill="#FFFFFF" stroke="#5758D6" stroke-width="2"/>
+    <rect x="18" y="16" width="166" height="20" rx="10" fill="#5758D6"/>
+    <text x="101" y="30" text-anchor="middle" font-family="Outfit, sans-serif" font-size="10" font-weight="700" letter-spacing="0.7" fill="#FFFFFF">FULL-PAGE EXECUTION</text>
+    <text x="18" y="62" font-family="Outfit, sans-serif" font-size="19" font-weight="800" fill="#24243A">Course Player</text>
+    <text x="18" y="85" font-family="Outfit, sans-serif" font-size="12.5" font-weight="500" fill="#6B6B85">Distraction-free multi-format viewer:</text>
+    <!-- Format chips -->
+    <g transform="translate(18, 100)" font-family="Outfit, sans-serif" font-size="11" font-weight="700" fill="#25285B">
+      <rect x="0" y="0" width="54" height="24" rx="6" fill="#F0EFFF"/>
+      <text x="27" y="16" text-anchor="middle">Video</text>
+      <rect x="62" y="0" width="48" height="24" rx="6" fill="#F0EFFF"/>
+      <text x="86" y="16" text-anchor="middle">Text</text>
+      <rect x="118" y="0" width="46" height="24" rx="6" fill="#F0EFFF"/>
+      <text x="141" y="16" text-anchor="middle">PDF</text>
+      <rect x="172" y="0" width="66" height="24" rx="6" fill="#F0EFFF"/>
+      <text x="205" y="16" text-anchor="middle">External</text>
+    </g>
+  </g>
+
+  <!-- Arrow: Player -> Assessment -->
+  <path d="M 380 516 L 462 516" fill="none" stroke="#5758D6" stroke-width="2.4" marker-end="url(#arrow-indigo)"/>
+  <text x="421" y="505" text-anchor="middle" font-family="Outfit, sans-serif" font-size="11" font-weight="700" fill="#5758D6">Complete</text>
+
+  <!-- Step B: Timed Assessment Decision Node -->
+  <g transform="translate(470, 442)" filter="url(#cardShadow)">
+    <rect width="340" height="148" rx="14" fill="#FFFDF7" stroke="#E6A23C" stroke-width="2"/>
+    <rect x="18" y="16" width="154" height="20" rx="10" fill="#FDF5E6"/>
+    <text x="95" y="30" text-anchor="middle" font-family="Outfit, sans-serif" font-size="10" font-weight="700" letter-spacing="0.7" fill="#B27616">DECISION GATE · EXAM</text>
+    <text x="18" y="62" font-family="Outfit, sans-serif" font-size="19" font-weight="800" fill="#24243A">Timed Assessment</text>
+    <text x="18" y="85" font-family="Outfit, sans-serif" font-size="12.5" font-weight="500" fill="#6B6B85">Passing score &gt;= 80% · Automatic grading</text>
+    <rect x="18" y="102" width="304" height="28" rx="8" fill="#FDF5E6"/>
+    <text x="170" y="120" text-anchor="middle" font-family="Outfit, sans-serif" font-size="12" font-weight="700" fill="#B27616">Pass (&gt;= 80%) → Certify  |  Retry (&lt; 80%) → Review</text>
+  </g>
+
+  <!-- Arrow: Assessment -> Pass Outcome (Certificates & Progress) -->
+  <path d="M 810 516 L 892 516" fill="none" stroke="#23966B" stroke-width="2.5" marker-end="url(#arrow-emerald)"/>
+  <text x="851" y="505" text-anchor="middle" font-family="Outfit, sans-serif" font-size="11.5" font-weight="700" fill="#23966B">&gt;= 80%</text>
+
+  <!-- Step C: Progress, Certificates & Skill Closure -->
+  <g transform="translate(900, 442)" filter="url(#cardShadow)">
+    <rect width="340" height="148" rx="14" fill="#F3FBF7" stroke="#23966B" stroke-width="2"/>
+    <rect x="18" y="16" width="166" height="20" rx="10" fill="#EAF6F1"/>
+    <text x="101" y="30" text-anchor="middle" font-family="Outfit, sans-serif" font-size="10" font-weight="700" letter-spacing="0.7" fill="#23966B">PROGRESS &amp; PROOF · 94%</text>
+    <text x="18" y="62" font-family="Outfit, sans-serif" font-size="19" font-weight="800" fill="#24243A">Certificate &amp; Progress</text>
+    <text x="18" y="85" font-family="Outfit, sans-serif" font-size="12.5" font-weight="500" fill="#2B5946">Issues Verified PDF Credential (ID + Date)</text>
+    <text x="18" y="108" font-family="Outfit, sans-serif" font-size="12" font-weight="700" fill="#23966B">Updates My Progress &amp; Closes Skill Gaps</text>
+  </g>
+
+  <!-- Feedback Loop Up: Certificate & Progress -> Skills & Development -->
+  <path d="M 1070 442 L 1070 374" fill="none" stroke="#23966B" stroke-width="2.2" stroke-dasharray="6 4" marker-end="url(#arrow-emerald)"/>
+  <text x="1150" y="410" text-anchor="middle" font-family="Outfit, sans-serif" font-size="11" font-weight="700" fill="#23966B">Syncs Skill Level</text>
+
+  <!-- Retry Loop Below: Timed Assessment (< 80%) -> Back to Course Player -->
+  <path d="M 640 590 L 640 644 L 210 644 L 210 598" fill="none" stroke="#D97706" stroke-width="2.2" stroke-dasharray="6 4" marker-end="url(#arrow-amber)"/>
+  <rect x="330" y="630" width="190" height="26" rx="13" fill="#FDF5E6" stroke="#E6A23C" stroke-width="1.2"/>
+  <text x="425" y="647" text-anchor="middle" font-family="Outfit, sans-serif" font-size="11.5" font-weight="700" fill="#B27616">Score &lt; 80% · Review &amp; Retake</text>
+</svg>
