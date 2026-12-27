@@ -1210,6 +1210,11 @@
         openLightbox(0);
       });
     }
+    const b2bImg = document.getElementById("b2bModelImage");
+    if (b2bImg) {
+      b2bImg.style.cursor = "zoom-in";
+      b2bImg.addEventListener("click", () => openLightbox(1));
+    }
     const structImg = document.getElementById("structureImage");
     if (structImg) {
       structImg.addEventListener("click", () => openLightbox(2));
@@ -1265,6 +1270,26 @@
     els.lightboxNextBtn.addEventListener("click", () =>
       openLightbox(state.lightboxIndex + 1)
     );
+
+    // Touch swipe navigation inside lightbox on mobile
+    const lightboxStage = els.lightboxModal ? els.lightboxModal.querySelector(".lightbox-stage") : null;
+    if (lightboxStage) {
+      let touchStartX = 0;
+      let touchStartY = 0;
+      lightboxStage.addEventListener("touchstart", (e) => {
+        if (!e.touches || e.touches.length !== 1) return;
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+      }, { passive: true });
+      lightboxStage.addEventListener("touchend", (e) => {
+        if (!e.changedTouches || e.changedTouches.length !== 1) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        const dy = e.changedTouches[0].clientY - touchStartY;
+        if (Math.abs(dx) >= 42 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+          openLightbox(state.lightboxIndex + (dx < 0 ? 1 : -1));
+        }
+      }, { passive: true });
+    }
     els.lightboxModal.addEventListener("click", (e) => {
       if (e.target === els.lightboxModal) closeLightbox();
     });
